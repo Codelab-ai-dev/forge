@@ -1,0 +1,19 @@
+{
+  "name": "@forge/contract",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Black-box HTTP tests of the Go server against the API contract in @forge/domain",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@forge/domain": "workspace:*",
+    "@types/node": "^26.6.12",
+    "postgres": "^4.3.0",
+    "typescript": "^7.0.2",
+    "uuid": "^14.0.3",
+    "vitest": "^5.1.2"
+  }
+}

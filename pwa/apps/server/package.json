@@ -1,0 +1,12 @@
+{
+  "name": "@forge/server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Go API and PWA server; package.json only wires it into the pnpm scripts",
+  "scripts": {
+    "dev": "sh -c 'set -a; [ -f ../../.env ] && . ../../.env; set +a; exec go run .'",
+    "build": "go build -trimpath -o dist/forge-server .",
+    "test": "go test ./...",
+    "typecheck": "go vet ./..."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "dockLabel": "Current set",
+  "dockPrev": "Previous exercise",
+  "dockNext": "Next exercise",
+  "dockSetOf": "Set {n} of {total}",
+  "dockExtraSet": "Extra set",
+  "dockAllDone": "All done. You can add extra sets or finish.",
+  "dockAdjustNext": "Adjust next set",
+  "dockHideAdjust": "Hide adjustments",
+  "dockRestAnnounce": "Rest, {time} left",
+  "dockPickSeconds": "Manual rest"
+}

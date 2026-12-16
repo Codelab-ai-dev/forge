@@ -1,0 +1,49 @@
+{
+  "experienceLevels": [
+    "beginner",
+    "returning",
+    "intermediate",
+    "advanced"
+  ],
+  "cardioBaselines": [
+    "low",
+    "moderate",
+    "high"
+  ],
+  "weightUnits": [
+    "kg",
+    "lb"
+  ],
+  "sessionTypes": [
+    "strength",
+    "mobility",
+    "conditioning",
+    "soccer",
+    "rest"
+  ],
+  "cardioModalities": [
+    "walk",
+    "run",
+    "bike",
+    "elliptical",
+    "rower",
+    "other"
+  ],
+  "soccerSessionKinds": [
+    "acceleration",
+    "changeOfDirection",
+    "sprints",
+    "runningTechnique",
+    "lowPlyometrics",
+    "intermittentRunning",
+    "ballWork",
+    "teamTraining",
+    "smallSidedGames"
+  ],
+  "recoveryDecisions": [
+    "followed",
+    "modified",
+    "ignored"
+  ],
+  "defaultRestSeconds": 90
+}

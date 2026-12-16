@@ -1,0 +1,62 @@
+# Production stack for Coolify (Docker Compose build pack) or any Docker host.
+# Coolify: point the resource at this file, set the variables below in the
+# UI and assign your domain to the `app` service on port 3000.
+services:
+  app:
+    build:
+      context: .
+      args:
+        # Coolify passes the git commit when "Include Source Commit in Build" is on;
+        # it tags browser error reports with the app version.
+        SOURCE_COMMIT: ${SOURCE_COMMIT:-}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://forge:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/forge
+      # true when served over HTTPS (Coolify/Traefik terminates TLS).
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      # Set to false once your account exists to close sign-ups.
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-true}
+      # Rest alerts with the phone locked (Web Push): set to mailto:you@example.com
+      # (or an https: URL) to enable. Empty = off. The VAPID key is generated on
+      # first start and stored in the database.
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+      # Optional: base64url of the raw 32-byte P-256 private key (overrides the stored key).
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      # TEST ONLY: accept http:// push endpoints. Leave unset in production.
+      PUSH_ALLOW_INSECURE_ENDPOINTS: ${PUSH_ALLOW_INSECURE_ENDPOINTS:-}
+      # Behind Coolify's Traefik: take the client IP from the last X-Forwarded-For
+      # entry (rate limits). Set to false if the app is published without a proxy.
+      TRUST_PROXY: ${TRUST_PROXY:-true}
+      # Logging: debug | info | warn | error.
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      # Email (verification, password reset). Empty SMTP_HOST = off. PUBLIC_URL is required with SMTP_HOST.
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    # Reached only through Coolify's proxy (HTTPS); no host port is published.
+    expose:
+      - "3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: forge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: forge
+    volumes:
+      - forge-db:/var/lib/postgresql/data
+      # pg_dump files from the scheduled backup task (see DEPLOY.md).
+      - forge-backups:/backups
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U forge -d forge"]
+      interval: 5s
+      retries: 10
+volumes:
+  forge-db:
+  forge-backups:

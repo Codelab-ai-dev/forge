@@ -1,0 +1,200 @@
+/* programs feature styles: program list and editor */
+
+/* Programs list */
+.pe-program {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.pe-program > a.row {
+  color: inherit;
+  text-decoration: none;
+  min-height: var(--touch);
+}
+.pe-program-actions .btn {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  font-size: 0.875rem;
+}
+
+/* Editor shell */
+.pe-page {
+  gap: var(--space-4);
+}
+.pe-tabs {
+  grid-template-columns: repeat(3, 1fr);
+  position: sticky;
+  top: calc(56px + env(safe-area-inset-top));
+  z-index: 5;
+  background: var(--bg);
+}
+.pe-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  padding: 0 var(--space-1);
+}
+.pe-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--error);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pe-note,
+.pe-error {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-card);
+  font-size: 0.875rem;
+}
+.pe-note {
+  background: var(--accent-soft);
+}
+.pe-error {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  background: rgb(229 109 109 / 0.15);
+  border: 1px solid var(--error);
+  color: var(--text);
+}
+.pe-error svg {
+  color: var(--error);
+  flex: none;
+}
+
+/* Number fields */
+.pe-num-row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+.pe-num-row .input {
+  text-align: center;
+  min-width: 0;
+  padding-inline: var(--space-2);
+}
+.pe-num-row .icon-btn {
+  flex: none;
+}
+.pe-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch);
+  cursor: pointer;
+}
+.pe-check input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--accent);
+  flex: none;
+}
+
+/* Weeks */
+.pe-weeks {
+  display: flex;
+  flex-direction: column;
+}
+.pe-week + .pe-week {
+  border-top: 1px solid var(--outline);
+}
+.pe-week-head,
+.pe-template-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--touch);
+  padding: var(--space-2) 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pe-week-head .wk {
+  width: 36px;
+  flex: none;
+  font-weight: 700;
+}
+.pe-week-body {
+  padding: var(--space-2) 0 var(--space-4);
+}
+.tone-error {
+  color: var(--error);
+  flex: none;
+}
+
+/* Sessions */
+.pe-day {
+  margin: 0 0 var(--space-2);
+}
+.pe-template-head {
+  padding: 0;
+}
+.pe-template-body {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--outline);
+}
+.pe-exercise {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-chip);
+  background: var(--bg);
+}
+.pe-index {
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--surface-high);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  flex: none;
+}
+.pe-more summary {
+  min-height: var(--touch);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--text-2);
+  font-weight: 600;
+}
+.pe-danger {
+  color: var(--error);
+  border-color: var(--error);
+}
+.pe-search {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.pe-search svg {
+  position: absolute;
+  left: var(--space-3);
+  color: var(--text-2);
+  pointer-events: none;
+}
+.pe-search .input {
+  padding-left: calc(var(--space-3) + 26px);
+}
+.pe-pick .list-item {
+  min-height: 56px;
+}

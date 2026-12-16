@@ -1,0 +1,12 @@
+{
+  "dockLabel": "Serie actual",
+  "dockPrev": "Ejercicio anterior",
+  "dockNext": "Ejercicio siguiente",
+  "dockSetOf": "Serie {n} de {total}",
+  "dockExtraSet": "Serie extra",
+  "dockAllDone": "Todo completado. Puedes añadir series extra o terminar.",
+  "dockAdjustNext": "Ajustar siguiente serie",
+  "dockHideAdjust": "Ocultar ajustes",
+  "dockRestAnnounce": "Descanso, quedan {time}",
+  "dockPickSeconds": "Descanso manual"
+}

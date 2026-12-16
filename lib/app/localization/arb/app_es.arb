@@ -1,0 +1,500 @@
+{
+  "@@locale": "es",
+  "appTitle": "FORGE",
+  "appTagline": "Fuerza, rendimiento y recuperación",
+  "actionBack": "Atrás",
+  "actionContinue": "Continuar",
+  "actionEdit": "Editar",
+  "actionSave": "Guardar",
+  "navHome": "Inicio",
+  "navTrain": "Entrenar",
+  "navProgress": "Progreso",
+  "navRecovery": "Recuperación",
+  "navProfile": "Perfil",
+  "errorTitle": "Algo salió mal",
+  "saveFailed": "No se pudo guardar: {error}",
+  "@saveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "notFound": "No encontrado",
+  "noDataYet": "Aún no hay datos",
+  "search": "Buscar",
+  "disclaimer": "FORGE ofrece orientación práctica de entrenamiento. No es un dispositivo médico ni sustituye la valoración de un profesional de la salud.",
+  "onboardingStart": "Empezar",
+  "onboardingWelcomeBody": "Todo se guarda en este teléfono. Sin cuentas, sin servidor y sin conexión a internet.",
+  "onboardingProfileTitle": "Tu perfil",
+  "onboardingProfileBody": "Valores iniciales sugeridos. Puedes cambiarlos ahora o más tarde.",
+  "onboardingProgramTitle": "Programa inicial",
+  "onboardingProgramBody": "El calendario empieza en la fecha que elijas, no al instalar la app.",
+  "onboardingNoProgram": "Empezar sin programa",
+  "onboardingNoProgramHint": "Podrás activar uno más tarde.",
+  "onboardingStartDate": "Fecha de inicio",
+  "onboardingFirstSession": "Primera sesión",
+  "onboardingEndsOn": "Termina",
+  "onboardingFinish": "Crear perfil",
+  "defaultExperienceNotes": "Entrenamiento deportivo previo; regresando tras una pausa.",
+  "programSummary": "{weeks} semanas · {phases} fases · {sessions} sesiones por semana",
+  "@programSummary": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "phases": {
+        "type": "int"
+      },
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldName": "Nombre",
+  "fieldBirthYear": "Año de nacimiento",
+  "fieldHeightCm": "Estatura (cm)",
+  "fieldWeightKg": "Peso actual (kg)",
+  "fieldWeightHelper": "Se guarda como primera medición corporal.",
+  "fieldExperience": "Experiencia",
+  "fieldExperienceNotes": "Notas sobre tu experiencia",
+  "fieldGymDays": "Días de gimnasio por semana",
+  "fieldCardioBaseline": "Condición cardiovascular",
+  "fieldCurrentSport": "Actividad deportiva actual",
+  "fieldInjuries": "Lesiones o molestias",
+  "fieldNoneHint": "Ninguna",
+  "fieldGoals": "Objetivos",
+  "validationRequired": "Obligatorio",
+  "validationRange": "Entre {min} y {max}",
+  "@validationRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "daysPerWeek": "{count, plural, =1{1 día por semana} other{{count} días por semana}}",
+  "@daysPerWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goalStrength": "Fuerza",
+  "goalHypertrophy": "Hipertrofia",
+  "goalPerformance": "Rendimiento",
+  "goalSoccer": "Preparación para fútbol",
+  "experienceBeginner": "Principiante",
+  "experienceReturning": "Regresando tras una pausa",
+  "experienceIntermediate": "Intermedio",
+  "experienceAdvanced": "Avanzado",
+  "cardioLow": "Baja",
+  "cardioModerate": "Moderada",
+  "cardioHigh": "Alta",
+  "greeting": "Hola, {name}",
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardProgram": "Programa",
+  "dashboardNoProgram": "Sin programa activo",
+  "dashboardWeekOf": "Semana {week} de {total}",
+  "@dashboardWeekOf": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardStartsIn": "{days, plural, =0{Empieza hoy} =1{Empieza mañana} other{Empieza en {days} días}}",
+  "@dashboardStartsIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardProgramFinished": "Programa completado",
+  "dashboardElapsed": "{percent} % del programa transcurrido",
+  "@dashboardElapsed": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardSessionsDone": "sesiones completadas",
+  "dashboardWeeksLeft": "{count, plural, =1{semana restante} other{semanas restantes}}",
+  "@dashboardWeeksLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardNextSession": "Próxima: {name} · {date}",
+  "@dashboardNextSession": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardToday": "Hoy",
+  "dashboardRestDay": "Hoy no hay sesión programada",
+  "dashboardExercises": "{count, plural, =1{ejercicio} other{ejercicios}}",
+  "@dashboardExercises": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardThisWeek": "Esta semana",
+  "adherence": "adherencia",
+  "bodyWeight": "Peso corporal",
+  "targetRir": "RIR objetivo",
+  "unitMinutes": "min",
+  "phaseLabel": "Fase {number} · {name}",
+  "@phaseLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionTypeStrength": "Fuerza",
+  "sessionTypeMobility": "Movilidad",
+  "sessionTypeConditioning": "Acondicionamiento",
+  "sessionTypeSoccer": "Fútbol",
+  "sessionTypeRest": "Descanso",
+  "statusScheduled": "Pendiente",
+  "statusInProgress": "En curso",
+  "statusCompleted": "Completada",
+  "statusPartial": "Parcial",
+  "statusSkipped": "Omitida",
+  "programStatusDraft": "Borrador",
+  "programStatusActive": "Activo",
+  "programStatusPaused": "En pausa",
+  "programStatusCompleted": "Completado",
+  "programStatusArchived": "Archivado",
+  "rolePrimary": "BÁSICO",
+  "roleSecondary": "SECUNDARIO",
+  "roleAccessory": "ACCESORIO",
+  "trainNoProgramHint": "Activa un programa para ver tu calendario.",
+  "previousWeek": "Semana anterior",
+  "nextWeek": "Semana siguiente",
+  "sessionPlanTitle": "Sesión",
+  "sessionPlanMissing": "Plantilla no disponible",
+  "sessionPlanMissingHint": "La plantilla de esta sesión se eliminó. El historial registrado se conserva.",
+  "weekNumber": "Semana {week}",
+  "@weekNumber": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "deloadWeek": "Semana de descarga",
+  "cardio": "Cardio",
+  "cardioTolerance": "Volúmenes orientativos, sujetos a tolerancia.",
+  "prescriptionDisclaimer": "Las prescripciones son reglas prácticas orientativas, no un algoritmo validado clínicamente. Reduce series, carga o volumen según tu recuperación real.",
+  "perSide": "por lado",
+  "rir": "RIR",
+  "restSeconds": "descanso {time}",
+  "@restSeconds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "optionalExtraSets": "{count, plural, =1{+1 serie opcional si toleras el volumen} other{+{count} series opcionales si toleras el volumen}}",
+  "@optionalExtraSets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noteWeekRuleApplied": "Series, repeticiones y RIR según la semana del programa",
+  "noteSetsCapped": "Series reducidas al tope de esta semana",
+  "noteTemplateReps": "Repeticiones de la plantilla; series y RIR según la semana",
+  "programsTitle": "Programas",
+  "programTitle": "Programa",
+  "programsEmpty": "Sin programas",
+  "programsEmptyHint": "La creación y edición de programas llega en la siguiente fase de desarrollo.",
+  "weeksCount": "{count, plural, =1{1 semana} other{{count} semanas}}",
+  "@weeksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weeksRange": "Semanas {from}–{to}",
+  "@weeksRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "startsOn": "Inicio: {date}",
+  "@startsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryTitle": "Biblioteca de ejercicios",
+  "libraryStrength": "Fuerza",
+  "libraryMobility": "Movilidad",
+  "libraryDetails": "Detalles",
+  "primaryMuscles": "Músculos principales",
+  "secondaryMuscles": "Músculos secundarios",
+  "loadRecording": "Registro de carga",
+  "unilateral": "Unilateral",
+  "unilateralHint": "Carga y repeticiones se registran por lado.",
+  "oneRepMaxEstimate": "1RM estimada",
+  "oneRepMaxAllowed": "Se calcula (Epley) en series apropiadas; es una estimación.",
+  "oneRepMaxNotAllowed": "No se calcula: la carga no es comparable.",
+  "instructions": "Instrucciones",
+  "initialDosage": "Dosificación inicial",
+  "commonErrors": "Errores frecuentes",
+  "variants": "Variantes",
+  "reference": "Referencia",
+  "zone": "Zona",
+  "level": "Nivel",
+  "levelBasic": "Básico",
+  "levelIntermediate": "Intermedio",
+  "levelAdvanced": "Avanzado",
+  "loadBarbellTotal": "Carga total (barra incluida)",
+  "loadDumbbellEach": "Por mancuerna",
+  "loadMachine": "Máquina / polea",
+  "loadBodyweight": "Peso corporal",
+  "loadBodyweightAssisted": "Asistencia (menos es más difícil)",
+  "loadBodyweightPlusLoad": "Peso corporal + lastre",
+  "loadBand": "Banda / sin escala comparable",
+  "regionUpper": "Tren superior",
+  "regionLower": "Tren inferior",
+  "regionCore": "Core",
+  "regionFullBody": "Cuerpo completo",
+  "muscleQuads": "cuádriceps",
+  "muscleGlutes": "glúteos",
+  "muscleHamstrings": "isquiotibiales",
+  "muscleAdductors": "aductores",
+  "muscleCalves": "pantorrillas",
+  "muscleLowerBack": "zona lumbar",
+  "muscleChest": "pectoral",
+  "muscleLats": "dorsal ancho",
+  "muscleUpperBack": "espalda alta",
+  "muscleShoulders": "hombros",
+  "muscleRearDelts": "deltoides posterior",
+  "muscleBiceps": "bíceps",
+  "muscleTriceps": "tríceps",
+  "muscleCore": "core",
+  "muscleForearms": "antebrazos",
+  "muscleTraps": "trapecio",
+  "profileAthlete": "Atleta",
+  "profileAge": "años",
+  "profileEdit": "Editar perfil",
+  "progressEmpty": "Las gráficas mostrarán sólo registros reales en cuanto registres entrenamientos. El registro de sesiones llega en la siguiente fase de desarrollo.",
+  "recoveryEmpty": "El check-in diario de sueño, energía y fatiga llega en una próxima fase de desarrollo.",
+  "actionCancel": "Cancelar",
+  "actionPause": "Pausar",
+  "actionResume": "Reanudar",
+  "liveStart": "Empezar entrenamiento",
+  "liveResume": "Continuar entrenamiento",
+  "liveFinish": "Terminar",
+  "liveFinishTitle": "¿Terminar la sesión?",
+  "liveFinishBody": "{done} de {target} series registradas. Las pendientes se marcarán como omitidas.",
+  "@liveFinishBody": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "liveDiscard": "Descartar sesión",
+  "liveDiscardBody": "La sesión queda cancelada y el día vuelve a estar pendiente. Las series registradas se conservan en el historial.",
+  "liveEmpty": "Esta sesión no tiene ejercicios de fuerza para registrar.",
+  "liveCompleted": "Sesión completada",
+  "livePartial": "Sesión guardada como parcial",
+  "setsProgress": "{done}/{total} series",
+  "@setsProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "logSet": "Registrar serie {n}",
+  "@logSet": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "logExtraSet": "Registrar serie extra",
+  "fieldWeight": "Peso ({unit})",
+  "@fieldWeight": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldReps": "Repeticiones",
+  "fieldSeconds": "Segundos",
+  "fieldMeters": "Metros",
+  "lastTime": "Última vez: {weight}",
+  "@lastTime": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "undoSet": "Deshacer serie {n}",
+  "@undoSet": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "restTitle": "Descanso",
+  "restOver": "¡Descanso terminado!",
+  "restSkip": "Saltar",
+  "restStart": "Descanso {time}",
+  "@restStart": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "restAlertBody": "Vuelve a {name}",
+  "@restAlertBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timerPaused": "En pausa",
+  "cardioStart": "Iniciar cronómetro",
+  "cardioResume": "Continuar cardio",
+  "cardioActivity": "Actividad",
+  "modalityWalk": "Caminata",
+  "modalityRun": "Carrera",
+  "modalityBike": "Bicicleta",
+  "modalityElliptical": "Elíptica",
+  "modalityRower": "Remo",
+  "modalityOther": "Otro",
+  "cardioGoal": "Objetivo",
+  "cardioGoalFree": "Libre",
+  "cardioRemaining": "Faltan {time}",
+  "@cardioRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cardioGoalReached": "Objetivo cumplido",
+  "cardioGoalAlert": "Objetivo de {minutes} min cumplido",
+  "@cardioGoalAlert": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "cardioFinish": "Terminar y guardar",
+  "cardioDistance": "Distancia en km (opcional)",
+  "cardioRpe": "Esfuerzo percibido (1–10)",
+  "cardioTooShort": "Aún no hay tiempo registrado.",
+  "cardioSaved": "Cardio guardado: {time}",
+  "@cardioSaved": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cardioLogged": "Registrado: {time} · {activity}",
+  "@cardioLogged": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "activity": {
+        "type": "String"
+      }
+    }
+  },
+  "intervalWarmup": "Calentamiento",
+  "intervalWork": "Trabajo",
+  "intervalRecovery": "Recuperación",
+  "intervalCooldown": "Vuelta a la calma",
+  "intervalRound": "Ronda {n} de {total}",
+  "@intervalRound": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "intervalNext": "Después: {step}",
+  "@intervalNext": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "intervalsDone": "Intervalos completados. Puedes seguir o guardar.",
+  "fieldWeightUnit": "Unidad de peso del gimnasio",
+  "converterTitle": "Conversor kg ↔ lb",
+  "converterInput": "Peso",
+  "converterLoadable": "Redondeado a discos: {value}",
+  "@converterLoadable": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+.install-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  position: relative;
+}
+.install-card-main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.install-card-main > .grow {
+  min-width: 0;
+}
+.install-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.install-step {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+.install-step-num {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: var(--surface-high);
+  border: 1px solid var(--outline);
+}
+.install-step-icon {
+  display: inline-flex;
+  vertical-align: text-bottom;
+  margin: 0 2px;
+}
+.install-why {
+  margin: 0;
+  padding-left: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}

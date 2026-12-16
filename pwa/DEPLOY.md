@@ -1,0 +1,101 @@
+# Despliegue de FORGE en Coolify (VPS Hostinger)
+
+Una sola imagen Docker sirve la PWA y la API en el mismo dominio, junto con un Postgres. Al arrancar, el servidor aplica las migraciones por sí solo.
+
+## 0. Antes de empezar
+
+- **VPS con Coolify v4** instalado. Si tu plan de Hostinger ya trae la plantilla de Coolify, esto está listo.
+- **Un dominio o subdominio** (por ejemplo `forge.tudominio.com`) con un registro **A** que apunte a la IP del VPS. Coolify pide el certificado HTTPS (Let's Encrypt) en cuanto el DNS resuelve. Sin HTTPS no funcionan la instalación de la PWA, las notificaciones push ni la cookie segura.
+- **El código en un repositorio git** (GitHub privado recomendado) que Coolify pueda leer. El repositorio es la carpeta `forge/`, y la PWA vive en `pwa/`.
+- **Opcional:** una cuenta SMTP para los correos (Resend, Brevo, Mailgun o el correo de Hostinger).
+
+## 1. Crear el recurso en Coolify
+
+1. **Projects → (tu proyecto) → + New → Private Repository (with GitHub App)**, o *Public Repository* si el repositorio es público.
+2. Elige el repositorio y la rama `main`.
+3. **Build Pack:** `Docker Compose`.
+4. **Base Directory:** `/pwa`.
+5. **Docker Compose Location:** `/docker-compose.yml`.
+6. Guarda. Coolify detecta dos servicios: `app` y `postgres`.
+
+## 2. Dominio
+
+En el servicio **app**, escribe en *Domains* `https://forge.tudominio.com:3000`. El `:3000` indica el puerto interno del contenedor; el público será 443. Postgres no lleva dominio ni puerto público.
+
+## 3. Variables de entorno
+
+Configúralas en **Environment Variables**:
+
+| Variable | Valor | Notas |
+|---|---|---|
+| `POSTGRES_PASSWORD` | contraseña larga aleatoria | **Obligatoria.** Genérala con `openssl rand -base64 32`. No la cambies después del primer arranque: el volumen ya la tiene guardada. |
+| `ALLOW_REGISTRATION` | `true` | Crea tu cuenta y luego cámbiala a `false` para cerrar los registros. |
+| `VAPID_SUBJECT` | `mailto:tu@correo.com` | Activa los avisos de descanso con el teléfono bloqueado. La clave se genera sola y se guarda en la base de datos. |
+| `PUBLIC_URL` | `https://forge.tudominio.com` | Es el origen de los enlaces de los correos. Sin barra final. |
+| `SMTP_HOST` | p. ej. `smtp.resend.com` | Vacío = sin correo, y la app oculta "¿Olvidaste tu contraseña?". |
+| `SMTP_PORT` | `587` | Usa `465` si tu proveedor usa TLS implícito. |
+| `SMTP_USER` / `SMTP_PASSWORD` | credenciales SMTP | Marca la contraseña como *secret*. |
+| `SMTP_FROM` | `FORGE <no-reply@tudominio.com>` | El dominio del remitente debe estar verificado en tu proveedor (SPF/DKIM). |
+
+Estas ya tienen un valor correcto por defecto y no hace falta tocarlas:
+- `COOKIE_SECURE=true`.
+- `TRUST_PROXY=true`: toma la IP real del cliente de lo que agrega Traefik, para el límite de intentos de login.
+- `LOG_LEVEL=info`.
+
+Si pones **Cloudflare con proxy** (nube naranja) delante de Coolify, hay dos saltos de proxy y el límite contará por la IP de Cloudflare. En ese caso usa el DNS de Cloudflare en modo *DNS only*, o avísame y lo ajusto.
+
+**Opcional:** activa *Include Source Commit in Build*. Así los errores que la app reporta desde el teléfono incluyen la versión.
+
+## 4. Health check
+
+El contenedor trae su propio `HEALTHCHECK` contra `GET /api/health`, que también comprueba la base de datos. Si quieres además el health check de Coolify, configúralo con la ruta `/api/health` y el puerto `3000`.
+
+## 5. Desplegar
+
+Pulsa **Deploy**. El primer build tarda unos minutos (Node para la PWA, Go para el servidor). Después:
+
+1. Abre `https://forge.tudominio.com`, regístrate y completa el perfil.
+2. Cambia `ALLOW_REGISTRATION` a `false` y vuelve a desplegar (*Redeploy*).
+3. En el teléfono, abre el dominio:
+   - En Android, usa **Instalar app**.
+   - En iPhone, entra desde Safari y usa **Compartir → Añadir a pantalla de inicio**. Esto es necesario para recibir los avisos con el teléfono bloqueado.
+4. En **Perfil → Ajustes**, activa las notificaciones y envía una de prueba.
+
+Para que cada `git push` a `main` despliegue solo, activa *Auto Deploy*. Viene activado con la GitHub App.
+
+## 6. Respaldos
+
+Los datos viven en el volumen `forge-db` del servicio `postgres`, y los respaldos en el volumen `forge-backups`.
+
+- **Respaldo programado (Scheduled Task de Coolify):** en el recurso, abre **Scheduled Tasks → + Add**.
+  - Container: `postgres`.
+  - Frecuencia: `0 3 * * *` (diario a las 3:00).
+  - Comando:
+    ```sh
+    sh -c 'pg_dump -U forge -Fc forge > /backups/forge-$(date +%Y%m%d-%H%M).dump && find /backups -name "*.dump" -mtime +14 -delete'
+    ```
+  - Los respaldos van al volumen `forge-backups`, montado en `/backups`, y se borran los de más de 14 días.
+- **Fuera del servidor (recomendado):** un respaldo que vive en el mismo disco no te protege si se pierde el VPS. Copia los `.dump` periódicamente a tu equipo o a S3, por ejemplo con `scp` desde tu Mac, tras un `docker cp <contenedor-postgres>:/backups ./`. Otra opción es usar `scripts/backup.sh` desde un cron del VPS hacia un disco montado o un bucket.
+- **Restaurar:** detén el servicio `app` y ejecuta `docker exec -i <contenedor-postgres> pg_restore --clean --if-exists --no-owner -U forge -d forge < forge-AAAAMMDD-HHMM.dump`. Luego arranca `app` de nuevo. Probé que funciona, incluidas las migraciones.
+- **Por usuario:** en **Perfil → Tus datos** puedes descargar un JSON con todo, que se puede restaurar en una cuenta nueva.
+
+## 7. Operación
+
+- **Logs:** abre el recurso, servicio `app`, **Logs**. Hay una línea JSON por petición, con `request_id`, ruta, estado y duración. Ahí aparecen también los errores del navegador, con `"msg":"client error"`.
+- **Contraseña olvidada sin SMTP:** abre la **Terminal** del contenedor `app` y ejecuta `./forge-server reset-password tu@correo.com`. Escribe la nueva contraseña (mínimo 10 caracteres) y pulsa Enter.
+- **Actualizar:** haz `git push` a `main`, con *Auto Deploy* o con un *Redeploy* manual. Las migraciones nuevas se aplican solas al arrancar.
+
+## Comprobación previa hecha en local (15 dic 2026)
+
+Construí la imagen y levanté `docker-compose.yml` en un proyecto aislado. Comprobé lo siguiente:
+- **Imagen:** pesa 34.6 MB y corre sin usuario root.
+- **Arranque:** las 5 migraciones se aplicaron en una base vacía, el health check respondió `ok` y el push quedó activo.
+- **Uso de la app:**
+  - El registro y el onboarding con la plantilla "Torso / Pierna 4 días" generaron 48 sesiones.
+  - Las rutas de la SPA, el `sw.js` y el manifest responden correctamente.
+  - Los assets se sirven con caché inmutable.
+- **Seguridad:**
+  - Están los encabezados de seguridad (CSP, HSTS, nosniff).
+  - Una escritura desde otro origen recibe 403.
+  - El límite de 10 intentos de login sigue funcionando aunque se falsifique `X-Forwarded-For`.
+- **Respaldo:** el `pg_dump` y su restauración en una base nueva recuperaron el usuario, sus sesiones y la tabla de migraciones.

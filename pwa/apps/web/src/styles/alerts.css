@@ -1,0 +1,51 @@
+.alerts-group {
+  padding-top: var(--space-3);
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--outline);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.alerts-group > h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.alerts-note {
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+.alerts-note.is-warning {
+  color: var(--warning, var(--text-2));
+}
+.alerts-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.alerts-actions .btn,
+.alerts-link {
+  min-height: 48px;
+}
+.alerts-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-1);
+}
+.alerts-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.alerts-field > .alerts-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.alerts-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.alerts-inline > .segmented {
+  flex: 1;
+}

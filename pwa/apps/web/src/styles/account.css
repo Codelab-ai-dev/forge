@@ -1,0 +1,35 @@
+/* account feature styles */
+.verify-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  margin-top: var(--space-3);
+  border-radius: var(--radius-card, 16px);
+  background: var(--surface-high);
+  border: 1px solid var(--outline);
+}
+.verify-banner-icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent);
+}
+.verify-banner-title {
+  font-weight: 700;
+}
+.danger-zone {
+  border-top: 1px solid var(--outline);
+  padding-top: var(--space-4);
+}
+.danger-zone-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--error);
+}
+.btn-danger-outline {
+  color: var(--error);
+  border-color: var(--error);
+}
+.tone-warning-text {
+  color: var(--warning);
+}

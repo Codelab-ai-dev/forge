@@ -1,0 +1,368 @@
+/* Live session: load suggestion, RIR, notes and substitution. Uses the tokens of styles.css. */
+
+.suggestion {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius-chip);
+  background: var(--accent-soft);
+}
+.suggestion .grow {
+  min-width: 0;
+}
+.suggestion-title {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.suggestion .btn {
+  flex: none;
+  min-height: var(--touch);
+}
+
+.rir-quick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+.rir-quick .chips {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.rir-quick .chip {
+  min-width: var(--touch);
+  min-height: var(--touch);
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.set-tag {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-2);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-chip);
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+.set-note-text {
+  margin: 0 0 var(--space-2) 40px;
+  font-size: 0.875rem;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.icon-btn.has-note {
+  color: var(--accent);
+}
+
+.exercise-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.exercise-tools .chip {
+  min-height: var(--touch);
+}
+.exercise-tools .chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.replaces {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--warning);
+}
+
+.pick-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 38vh;
+  overflow-y: auto;
+  border-radius: var(--radius-card);
+  background: var(--surface-high);
+}
+.pick-list .list-item {
+  min-height: var(--touch);
+}
+.pick-section {
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.note-textarea {
+  min-height: 120px;
+}
+.note-count {
+  text-align: right;
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+
+.session-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.session-note p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.live-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── One-handed dock ─────────────────────────────────────────────────────── */
+
+.live-page {
+  padding-bottom: calc(var(--live-dock-h, 240px) + var(--space-4));
+}
+.live-page article {
+  scroll-margin-top: 72px;
+  scroll-margin-bottom: calc(var(--live-dock-h, 240px) + var(--space-4));
+}
+
+.live-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  /* --live-kb lifts the dock over the on-screen keyboard (visual viewport). */
+  bottom: var(--live-kb, 0px);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  max-height: min(45dvh, calc(var(--live-vvh, 100dvh) * 0.45));
+  background: var(--surface-high);
+  border-top: 1px solid var(--outline);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.live-dock[data-keyboard='open'] {
+  padding-bottom: 0;
+}
+.live-dock :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.dock-scroll {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  min-height: 0;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.dock-scroll > * {
+  flex: none;
+}
+.dock-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dock-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.dock-info {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.dock-name {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dock-sub {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dock-nav {
+  background: var(--surface);
+}
+.dock-banner {
+  margin: 0;
+  text-align: center;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.dock-steppers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.dock-stepper-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+.dock-extra {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.dock-stepper-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.dock-step {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.dock-step-plus {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.dock-step:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.dock-value {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 16px;
+}
+.dock-value:focus {
+  border-color: var(--accent);
+}
+.dock-rir {
+  align-items: stretch;
+}
+.dock-rir .chips {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+.dock-rir .chip {
+  flex: 1;
+  min-width: 44px;
+}
+
+.dock-log {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  min-height: 64px;
+  font-size: 1.125rem;
+  box-shadow: 0 -8px 8px -4px var(--surface-high);
+}
+.dock-log.btn-outlined {
+  background: var(--surface-high);
+}
+.dock-adjust {
+  min-height: 56px;
+}
+
+.dock-rest {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.dock-rest-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.dock-rest-title {
+  margin: 0;
+  font-weight: 600;
+}
+.dock-clock {
+  font-size: 4rem;
+}
+.dock-rest-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.dock-skip {
+  flex: 1;
+  min-height: 64px;
+  font-size: 1.125rem;
+}
+.dock-manual {
+  padding-bottom: var(--space-1);
+}
+
+/* Short screens (landscape phones): steppers side by side, tighter chrome. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .dock-scroll {
+    padding: var(--space-2) var(--space-4);
+    gap: var(--space-2);
+  }
+  .dock-steppers {
+    flex-direction: row;
+  }
+  .dock-steppers > * {
+    flex: 1;
+    min-width: 0;
+  }
+  .dock-clock {
+    font-size: 3rem;
+  }
+  .dock-log {
+    min-height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dock,
+  .live-dock * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "forge-pwa",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.19.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @forge/server --filter @forge/web dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "db:up": "docker compose -f docker-compose.dev.yml up -d || docker-compose -f docker-compose.dev.yml up -d",
+    "seeds:export": "node scripts/export-seeds.mjs",
+    "i18n:sync": "node scripts/sync-i18n.mjs"
+  },
+  "devDependencies": {}
+}

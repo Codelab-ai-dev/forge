@@ -1,0 +1,148 @@
+/* Progress, history and body weight. Tokens come from styles.css. */
+.chart {
+  margin: 0;
+}
+.chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+}
+.chart-grid {
+  stroke: var(--outline);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.chart-tick {
+  fill: var(--text-2);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.chart-unit {
+  font-weight: 700;
+}
+.chart-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.chart-dot {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.chart-dot.sel {
+  fill: var(--accent);
+  stroke: var(--text);
+}
+.chart-bar {
+  fill: var(--accent);
+  opacity: 0.55;
+}
+.chart-bar.sel {
+  opacity: 1;
+}
+.chart-hit {
+  fill: transparent;
+  cursor: pointer;
+  outline: none;
+}
+.chart-hit:focus-visible {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  fill: var(--accent-soft);
+}
+.chart-readout {
+  min-height: 24px;
+  margin-top: var(--space-2);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.chart-data {
+  margin-top: var(--space-2);
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+.chart-data summary {
+  min-height: var(--touch);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.chart-data table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.chart-data th,
+.chart-data td {
+  text-align: left;
+  padding: var(--space-1) var(--space-2);
+  border-top: 1px solid var(--outline);
+}
+.sparkline {
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chart-bar,
+  .chart-dot {
+    transition: opacity var(--dur), fill var(--dur);
+  }
+}
+
+.pg-tabs {
+  margin: var(--space-2) 0 var(--space-4);
+}
+.pg-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 64px;
+  padding: var(--space-3) var(--space-4);
+  color: inherit;
+  text-decoration: none;
+}
+.pg-link:hover {
+  background: var(--surface-high);
+}
+.pg-link + .pg-link,
+.pg-row + .pg-row {
+  border-top: 1px solid var(--outline);
+}
+.pg-grow {
+  flex: 1;
+  min-width: 0;
+}
+.pg-end {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.pg-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: var(--space-2) var(--space-4);
+}
+.pg-set {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--outline);
+  font-variant-numeric: tabular-nums;
+}
+.pg-set.skipped {
+  color: var(--text-2);
+}
+.pg-set-n {
+  width: 24px;
+  color: var(--text-2);
+  flex: none;
+}
+.pg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}

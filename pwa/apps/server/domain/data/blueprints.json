@@ -1,0 +1,1904 @@
+{
+  "athletic_prep_16w": {
+    "key": "athletic_prep_16w",
+    "name": "Preparación Atlética — Fuerza y Fútbol",
+    "description": "Programa de 16 semanas para volver al entrenamiento: fuerza, hipertrofia, base cardiovascular y preparación progresiva para el fútbol. Las prescripciones son orientativas y se ajustan a la recuperación real.",
+    "goals": [
+      "Fuerza",
+      "Hipertrofia",
+      "Rendimiento",
+      "Preparación para fútbol"
+    ],
+    "durationWeeks": 16,
+    "phases": [
+      {
+        "number": 1,
+        "name": "Readaptación",
+        "startWeek": 1,
+        "endWeek": 4,
+        "goals": [
+          "Readaptación",
+          "Técnica de ejercicios",
+          "Base cardiovascular",
+          "Tolerancia al entrenamiento"
+        ]
+      },
+      {
+        "number": 2,
+        "name": "Hipertrofia y fuerza",
+        "startWeek": 5,
+        "endWeek": 8,
+        "goals": [
+          "Desarrollo de hipertrofia",
+          "Aumento de fuerza",
+          "Mejora cardiovascular"
+        ]
+      },
+      {
+        "number": 3,
+        "name": "Intensidad y potencia",
+        "startWeek": 9,
+        "endWeek": 12,
+        "goals": [
+          "Fuerza de mayor intensidad",
+          "Potencia",
+          "Saltos de baja intensidad",
+          "Carrera progresiva"
+        ]
+      },
+      {
+        "number": 4,
+        "name": "Especificidad fútbol",
+        "startWeek": 13,
+        "endWeek": 16,
+        "goals": [
+          "Mantener fuerza y masa muscular",
+          "Aceleración y desaceleración",
+          "Capacidad de repetir esfuerzos",
+          "Recuperación adecuada"
+        ]
+      }
+    ],
+    "weeks": [
+      {
+        "weekNumber": 1,
+        "phaseNumber": 1,
+        "mainSetsMin": 2,
+        "mainSetsMax": 2,
+        "mainRepsMin": 10,
+        "mainRepsMax": 12,
+        "rirMin": 4,
+        "rirMax": 5,
+        "accessorySetsCap": 2,
+        "isDeload": false,
+        "cardioTargetMinutes": 35,
+        "notes": null
+      },
+      {
+        "weekNumber": 2,
+        "phaseNumber": 1,
+        "mainSetsMin": 2,
+        "mainSetsMax": 2,
+        "mainRepsMin": 8,
+        "mainRepsMax": 12,
+        "rirMin": 3,
+        "rirMax": 4,
+        "accessorySetsCap": 2,
+        "isDeload": false,
+        "cardioTargetMinutes": 50,
+        "notes": null
+      },
+      {
+        "weekNumber": 3,
+        "phaseNumber": 1,
+        "mainSetsMin": 2,
+        "mainSetsMax": 3,
+        "mainRepsMin": 8,
+        "mainRepsMax": 10,
+        "rirMin": 3,
+        "rirMax": 3,
+        "accessorySetsCap": 2,
+        "isDeload": false,
+        "cardioTargetMinutes": 65,
+        "notes": null
+      },
+      {
+        "weekNumber": 4,
+        "phaseNumber": 1,
+        "mainSetsMin": 2,
+        "mainSetsMax": 2,
+        "mainRepsMin": 8,
+        "mainRepsMax": 10,
+        "rirMin": 4,
+        "rirMax": 4,
+        "accessorySetsCap": 2,
+        "isDeload": true,
+        "cardioTargetMinutes": 55,
+        "notes": "Menor volumen."
+      },
+      {
+        "weekNumber": 5,
+        "phaseNumber": 2,
+        "mainSetsMin": 3,
+        "mainSetsMax": 3,
+        "mainRepsMin": 6,
+        "mainRepsMax": 10,
+        "rirMin": 3,
+        "rirMax": 3,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": 75,
+        "notes": null
+      },
+      {
+        "weekNumber": 6,
+        "phaseNumber": 2,
+        "mainSetsMin": 3,
+        "mainSetsMax": 3,
+        "mainRepsMin": 6,
+        "mainRepsMax": 10,
+        "rirMin": 2,
+        "rirMax": 3,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": 90,
+        "notes": null
+      },
+      {
+        "weekNumber": 7,
+        "phaseNumber": 2,
+        "mainSetsMin": 3,
+        "mainSetsMax": 4,
+        "mainRepsMin": 6,
+        "mainRepsMax": 10,
+        "rirMin": 2,
+        "rirMax": 2,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": 105,
+        "notes": "4 series sólo si el volumen se tolera. Reps heredadas de la semana 6."
+      },
+      {
+        "weekNumber": 8,
+        "phaseNumber": 2,
+        "mainSetsMin": 2,
+        "mainSetsMax": 2,
+        "mainRepsMin": 6,
+        "mainRepsMax": 10,
+        "rirMin": 4,
+        "rirMax": 4,
+        "accessorySetsCap": 2,
+        "isDeload": true,
+        "cardioTargetMinutes": 85,
+        "notes": "Descarga relativa. Reps heredadas de la semana 7."
+      },
+      {
+        "weekNumber": 9,
+        "phaseNumber": 3,
+        "mainSetsMin": 3,
+        "mainSetsMax": 3,
+        "mainRepsMin": 4,
+        "mainRepsMax": 6,
+        "rirMin": 3,
+        "rirMax": 3,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 10,
+        "phaseNumber": 3,
+        "mainSetsMin": 3,
+        "mainSetsMax": 4,
+        "mainRepsMin": 4,
+        "mainRepsMax": 6,
+        "rirMin": 2,
+        "rirMax": 3,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": "Reps heredadas de la semana 9."
+      },
+      {
+        "weekNumber": 11,
+        "phaseNumber": 3,
+        "mainSetsMin": 3,
+        "mainSetsMax": 4,
+        "mainRepsMin": 4,
+        "mainRepsMax": 6,
+        "rirMin": 2,
+        "rirMax": 2,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": "Reps heredadas de la semana 10."
+      },
+      {
+        "weekNumber": 12,
+        "phaseNumber": 3,
+        "mainSetsMin": 2,
+        "mainSetsMax": 2,
+        "mainRepsMin": 4,
+        "mainRepsMax": 6,
+        "rirMin": 4,
+        "rirMax": 4,
+        "accessorySetsCap": 2,
+        "isDeload": true,
+        "cardioTargetMinutes": null,
+        "notes": "Descarga. Reps heredadas de la semana 11."
+      },
+      {
+        "weekNumber": 13,
+        "phaseNumber": 4,
+        "mainSetsMin": 2,
+        "mainSetsMax": 3,
+        "mainRepsMin": 4,
+        "mainRepsMax": 6,
+        "rirMin": 2,
+        "rirMax": 3,
+        "accessorySetsCap": 2,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 14,
+        "phaseNumber": 4,
+        "mainSetsMin": 2,
+        "mainSetsMax": 3,
+        "mainRepsMin": 4,
+        "mainRepsMax": 6,
+        "rirMin": 2,
+        "rirMax": 3,
+        "accessorySetsCap": 2,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 15,
+        "phaseNumber": 4,
+        "mainSetsMin": 2,
+        "mainSetsMax": 3,
+        "mainRepsMin": 4,
+        "mainRepsMax": 6,
+        "rirMin": 2,
+        "rirMax": 3,
+        "accessorySetsCap": 2,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 16,
+        "phaseNumber": 4,
+        "mainSetsMin": 2,
+        "mainSetsMax": 2,
+        "mainRepsMin": 4,
+        "mainRepsMax": 6,
+        "rirMin": 3,
+        "rirMax": 4,
+        "accessorySetsCap": 2,
+        "isDeload": true,
+        "cardioTargetMinutes": null,
+        "notes": "Reducción de fatiga. Reps heredadas de la semana 15."
+      }
+    ],
+    "templates": [
+      {
+        "key": "lower_a",
+        "name": "Lower Body A",
+        "focus": "Fuerza",
+        "type": "strength",
+        "weekday": 1,
+        "isLegDemanding": true,
+        "exercises": [
+          {
+            "exerciseKey": "back_squat",
+            "prescription": {
+              "role": "primary",
+              "baseSets": 3,
+              "baseRepsMin": 6,
+              "baseRepsMax": 8,
+              "restSeconds": 150
+            }
+          },
+          {
+            "exerciseKey": "romanian_deadlift",
+            "prescription": {
+              "role": "secondary",
+              "baseSets": 3,
+              "baseRepsMin": 8,
+              "baseRepsMax": 8,
+              "restSeconds": 120
+            }
+          },
+          {
+            "exerciseKey": "bulgarian_split_squat",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 8,
+              "baseRepsMax": 8,
+              "restSeconds": 90,
+              "perSide": true
+            }
+          },
+          {
+            "exerciseKey": "leg_curl",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 10,
+              "baseRepsMax": 12,
+              "restSeconds": 75
+            }
+          },
+          {
+            "exerciseKey": "standing_calf_raise",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 3,
+              "baseRepsMin": 12,
+              "baseRepsMax": 15,
+              "restSeconds": 60
+            }
+          },
+          {
+            "exerciseKey": "pallof_press",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 12,
+              "baseRepsMax": 12,
+              "restSeconds": 60,
+              "perSide": true
+            }
+          }
+        ]
+      },
+      {
+        "key": "upper_a",
+        "name": "Upper Body A",
+        "focus": "Fuerza + cardio suave",
+        "type": "strength",
+        "weekday": 2,
+        "exercises": [
+          {
+            "exerciseKey": "bench_press",
+            "prescription": {
+              "role": "primary",
+              "baseSets": 3,
+              "baseRepsMin": 6,
+              "baseRepsMax": 8,
+              "restSeconds": 150
+            }
+          },
+          {
+            "exerciseKey": "chest_supported_row",
+            "prescription": {
+              "role": "secondary",
+              "baseSets": 3,
+              "baseRepsMin": 8,
+              "baseRepsMax": 10,
+              "restSeconds": 120
+            }
+          },
+          {
+            "exerciseKey": "db_shoulder_press",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 8,
+              "baseRepsMax": 10,
+              "restSeconds": 90
+            }
+          },
+          {
+            "exerciseKey": "lat_pulldown",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 3,
+              "baseRepsMin": 10,
+              "baseRepsMax": 10,
+              "restSeconds": 90
+            }
+          },
+          {
+            "exerciseKey": "face_pull",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 15,
+              "baseRepsMax": 15,
+              "restSeconds": 60
+            }
+          },
+          {
+            "exerciseKey": "biceps_curl",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 12,
+              "baseRepsMax": 12
+            }
+          },
+          {
+            "exerciseKey": "triceps_extension",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 12,
+              "baseRepsMax": 12
+            }
+          }
+        ],
+        "cardio": [
+          {
+            "fromWeek": 1,
+            "toWeek": 1,
+            "modality": "other",
+            "targetMinutes": 8,
+            "description": "Cardio de baja intensidad 8 min"
+          },
+          {
+            "fromWeek": 2,
+            "toWeek": 2,
+            "modality": "other",
+            "targetMinutes": 13,
+            "description": "Cardio de baja intensidad 13 min"
+          },
+          {
+            "fromWeek": 3,
+            "toWeek": 3,
+            "modality": "other",
+            "targetMinutes": 18,
+            "description": "Cardio de baja intensidad 18 min"
+          },
+          {
+            "fromWeek": 4,
+            "toWeek": 4,
+            "modality": "other",
+            "targetMinutes": 18,
+            "description": "Cardio de baja intensidad 18 min"
+          },
+          {
+            "fromWeek": 5,
+            "toWeek": 5,
+            "modality": "other",
+            "targetMinutes": 24,
+            "description": "Cardio de baja intensidad 24 min"
+          },
+          {
+            "fromWeek": 6,
+            "toWeek": 6,
+            "modality": "other",
+            "targetMinutes": 28,
+            "description": "Cardio de baja intensidad 28 min"
+          },
+          {
+            "fromWeek": 7,
+            "toWeek": 7,
+            "modality": "other",
+            "targetMinutes": 36,
+            "description": "Cardio de baja intensidad 36 min"
+          },
+          {
+            "fromWeek": 8,
+            "toWeek": 8,
+            "modality": "other",
+            "targetMinutes": 30,
+            "description": "Cardio de baja intensidad 30 min"
+          },
+          {
+            "fromWeek": 9,
+            "toWeek": 9,
+            "modality": "other",
+            "description": "Cardio de baja intensidad según tolerancia"
+          },
+          {
+            "fromWeek": 10,
+            "toWeek": 10,
+            "modality": "other",
+            "description": "Cardio de baja intensidad según tolerancia"
+          },
+          {
+            "fromWeek": 11,
+            "toWeek": 11,
+            "modality": "other",
+            "description": "Cardio de baja intensidad según tolerancia"
+          },
+          {
+            "fromWeek": 12,
+            "toWeek": 12,
+            "modality": "other",
+            "description": "Cardio de baja intensidad según tolerancia"
+          },
+          {
+            "fromWeek": 13,
+            "toWeek": 13,
+            "modality": "other",
+            "description": "Cardio de baja intensidad según tolerancia"
+          },
+          {
+            "fromWeek": 14,
+            "toWeek": 14,
+            "modality": "other",
+            "description": "Cardio de baja intensidad según tolerancia"
+          },
+          {
+            "fromWeek": 15,
+            "toWeek": 15,
+            "modality": "other",
+            "description": "Cardio de baja intensidad según tolerancia"
+          },
+          {
+            "fromWeek": 16,
+            "toWeek": 16,
+            "modality": "other",
+            "description": "Cardio de baja intensidad según tolerancia"
+          }
+        ]
+      },
+      {
+        "key": "mobility",
+        "name": "Movilidad y recuperación",
+        "type": "mobility",
+        "weekday": 3,
+        "exercises": [
+          {
+            "mobilityKey": "ankle_wall",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 10,
+              "baseRepsMax": 10,
+              "perSide": true
+            }
+          },
+          {
+            "mobilityKey": "hip_90_90",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 8,
+              "baseRepsMax": 8,
+              "perSide": true
+            }
+          },
+          {
+            "mobilityKey": "hip_flexor_stretch",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "durationSeconds": 30,
+              "perSide": true
+            }
+          },
+          {
+            "mobilityKey": "thoracic_rotation",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 8,
+              "baseRepsMax": 8,
+              "perSide": true
+            }
+          },
+          {
+            "mobilityKey": "assisted_deep_squat",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "durationSeconds": 30
+            }
+          },
+          {
+            "mobilityKey": "single_leg_balance",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "durationSeconds": 30,
+              "perSide": true
+            }
+          }
+        ]
+      },
+      {
+        "key": "lower_b",
+        "name": "Lower Body B",
+        "focus": "Cadena posterior",
+        "type": "strength",
+        "weekday": 4,
+        "isLegDemanding": true,
+        "exercises": [
+          {
+            "exerciseKey": "trap_bar_deadlift",
+            "prescription": {
+              "role": "primary",
+              "baseSets": 3,
+              "baseRepsMin": 5,
+              "baseRepsMax": 6,
+              "restSeconds": 150
+            }
+          },
+          {
+            "exerciseKey": "leg_press",
+            "prescription": {
+              "role": "secondary",
+              "baseSets": 3,
+              "baseRepsMin": 10,
+              "baseRepsMax": 10,
+              "restSeconds": 120
+            }
+          },
+          {
+            "exerciseKey": "step_up",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 8,
+              "baseRepsMax": 8,
+              "restSeconds": 90,
+              "perSide": true
+            }
+          },
+          {
+            "exerciseKey": "leg_curl",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 10,
+              "baseRepsMax": 10,
+              "restSeconds": 75,
+              "toWeek": 4
+            }
+          },
+          {
+            "exerciseKey": "leg_curl",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 1,
+              "baseRepsMin": 10,
+              "baseRepsMax": 10,
+              "restSeconds": 75,
+              "fromWeek": 5
+            },
+            "notes": "Parte del volumen de curl femoral pasa al Nordic asistido."
+          },
+          {
+            "exerciseKey": "nordic_assisted",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 1,
+              "baseRepsMin": 3,
+              "baseRepsMax": 5,
+              "restSeconds": 90,
+              "fromWeek": 5,
+              "toWeek": 8
+            },
+            "notes": "Dosis inicial propuesta por FORGE (no fijada en el programa original); ajústala."
+          },
+          {
+            "exerciseKey": "nordic_assisted",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 3,
+              "baseRepsMax": 5,
+              "restSeconds": 90,
+              "fromWeek": 9
+            },
+            "notes": "Progresión propuesta por FORGE; sujeta a tolerancia."
+          },
+          {
+            "exerciseKey": "seated_soleus_raise",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 3,
+              "baseRepsMin": 12,
+              "baseRepsMax": 15,
+              "restSeconds": 60
+            }
+          },
+          {
+            "exerciseKey": "copenhagen_short",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 6,
+              "baseRepsMax": 6,
+              "perSide": true
+            }
+          }
+        ]
+      },
+      {
+        "key": "upper_b",
+        "name": "Upper Body B",
+        "focus": "Hipertrofia + cardio",
+        "type": "strength",
+        "weekday": 5,
+        "exercises": [
+          {
+            "exerciseKey": "incline_db_press",
+            "prescription": {
+              "role": "secondary",
+              "baseSets": 3,
+              "baseRepsMin": 8,
+              "baseRepsMax": 10,
+              "restSeconds": 120
+            }
+          },
+          {
+            "exerciseKey": "assisted_pull_up",
+            "prescription": {
+              "role": "secondary",
+              "baseSets": 3,
+              "baseRepsMin": 8,
+              "baseRepsMax": 10,
+              "restSeconds": 120
+            }
+          },
+          {
+            "exerciseKey": "seated_cable_row",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 3,
+              "baseRepsMin": 10,
+              "baseRepsMax": 12,
+              "restSeconds": 90
+            }
+          },
+          {
+            "exerciseKey": "lateral_raise",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 12,
+              "baseRepsMax": 15,
+              "restSeconds": 60
+            }
+          },
+          {
+            "exerciseKey": "push_up",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 10,
+              "baseRepsMax": 12,
+              "restSeconds": 60
+            },
+            "notes": "Alternativa: press en máquina."
+          },
+          {
+            "exerciseKey": "farmers_carry",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 3,
+              "distanceMeters": 30,
+              "restSeconds": 60
+            }
+          }
+        ],
+        "cardio": [
+          {
+            "fromWeek": 1,
+            "toWeek": 1,
+            "modality": "other",
+            "targetMinutes": 7,
+            "description": "Cardio de baja intensidad 7 min"
+          },
+          {
+            "fromWeek": 2,
+            "toWeek": 2,
+            "modality": "other",
+            "targetMinutes": 12,
+            "description": "Cardio de baja intensidad 12 min"
+          },
+          {
+            "fromWeek": 3,
+            "toWeek": 3,
+            "modality": "other",
+            "targetMinutes": 17,
+            "description": "Cardio de baja intensidad 17 min"
+          },
+          {
+            "fromWeek": 4,
+            "toWeek": 4,
+            "modality": "other",
+            "targetMinutes": 17,
+            "description": "Cardio de baja intensidad 17 min"
+          },
+          {
+            "fromWeek": 5,
+            "toWeek": 5,
+            "modality": "other",
+            "targetMinutes": 23,
+            "description": "Cardio de baja intensidad 23 min"
+          },
+          {
+            "fromWeek": 6,
+            "toWeek": 6,
+            "modality": "other",
+            "targetMinutes": 28,
+            "description": "Cardio de baja intensidad 28 min"
+          },
+          {
+            "fromWeek": 7,
+            "toWeek": 7,
+            "modality": "other",
+            "targetMinutes": 35,
+            "description": "Cardio de baja intensidad 35 min"
+          },
+          {
+            "fromWeek": 8,
+            "toWeek": 8,
+            "modality": "other",
+            "targetMinutes": 29,
+            "description": "Cardio de baja intensidad 29 min"
+          },
+          {
+            "fromWeek": 9,
+            "toWeek": 9,
+            "modality": "other",
+            "description": "Cardio de baja intensidad según tolerancia"
+          },
+          {
+            "fromWeek": 10,
+            "toWeek": 10,
+            "modality": "other",
+            "description": "Cardio de baja intensidad según tolerancia"
+          },
+          {
+            "fromWeek": 11,
+            "toWeek": 11,
+            "modality": "other",
+            "description": "Cardio de baja intensidad según tolerancia"
+          },
+          {
+            "fromWeek": 12,
+            "toWeek": 12,
+            "modality": "other",
+            "description": "Cardio de baja intensidad según tolerancia"
+          },
+          {
+            "fromWeek": 13,
+            "toWeek": 13,
+            "modality": "other",
+            "description": "Cardio de baja intensidad según tolerancia"
+          },
+          {
+            "fromWeek": 14,
+            "toWeek": 14,
+            "modality": "other",
+            "description": "Cardio de baja intensidad según tolerancia"
+          },
+          {
+            "fromWeek": 15,
+            "toWeek": 15,
+            "modality": "other",
+            "description": "Cardio de baja intensidad según tolerancia"
+          },
+          {
+            "fromWeek": 16,
+            "toWeek": 16,
+            "modality": "other",
+            "description": "Cardio de baja intensidad según tolerancia"
+          }
+        ]
+      },
+      {
+        "key": "conditioning",
+        "name": "Acondicionamiento / fútbol",
+        "type": "conditioning",
+        "weekday": 6,
+        "cardio": [
+          {
+            "fromWeek": 1,
+            "toWeek": 1,
+            "modality": "walk",
+            "targetMinutes": 20,
+            "description": "Caminata 20 min"
+          },
+          {
+            "fromWeek": 2,
+            "toWeek": 2,
+            "modality": "walk",
+            "targetMinutes": 25,
+            "description": "Caminata 25 min"
+          },
+          {
+            "fromWeek": 3,
+            "toWeek": 3,
+            "modality": "walk",
+            "targetMinutes": 30,
+            "description": "Caminata rápida 30 min"
+          },
+          {
+            "fromWeek": 4,
+            "toWeek": 4,
+            "modality": "walk",
+            "targetMinutes": 20,
+            "description": "Caminata suave 20–25 min"
+          },
+          {
+            "fromWeek": 5,
+            "toWeek": 5,
+            "modality": "run",
+            "warmupMinutes": 5,
+            "cooldownMinutes": 5,
+            "repeats": 6,
+            "workSeconds": 60,
+            "recoverySeconds": 120,
+            "targetMinutes": 28,
+            "description": "6 × (1 min trote + 2 min caminata)"
+          },
+          {
+            "fromWeek": 6,
+            "toWeek": 6,
+            "modality": "run",
+            "warmupMinutes": 5,
+            "cooldownMinutes": 5,
+            "repeats": 8,
+            "workSeconds": 60,
+            "recoverySeconds": 120,
+            "targetMinutes": 34,
+            "description": "8 × (1 min trote + 2 min caminata)"
+          },
+          {
+            "fromWeek": 7,
+            "toWeek": 7,
+            "modality": "run",
+            "warmupMinutes": 5,
+            "cooldownMinutes": 5,
+            "repeats": 6,
+            "workSeconds": 120,
+            "recoverySeconds": 120,
+            "targetMinutes": 34,
+            "description": "6 × (2 min trote + 2 min caminata)"
+          },
+          {
+            "fromWeek": 8,
+            "toWeek": 8,
+            "modality": "run",
+            "warmupMinutes": 5,
+            "cooldownMinutes": 5,
+            "repeats": 4,
+            "workSeconds": 120,
+            "recoverySeconds": 120,
+            "targetMinutes": 26,
+            "description": "4 × (2 min trote + 2 min caminata)"
+          },
+          {
+            "fromWeek": 9,
+            "toWeek": 12,
+            "modality": "run",
+            "description": "Aceleraciones 10–20 m, desaceleración, cambios de dirección, saltos de baja amplitud y técnica de carrera. Carrera progresiva según tolerancia."
+          },
+          {
+            "fromWeek": 13,
+            "toWeek": 16,
+            "modality": "run",
+            "description": "Sprints cortos, carrera intermitente, cambios de dirección y trabajo con balón o juegos reducidos según tolerancia."
+          }
+        ],
+        "notes": "Las progresiones dependen de la tolerancia. El trabajo de velocidad casi máxima no se habilita antes de completar el bloque de adaptación."
+      }
+    ]
+  },
+  "full-body-3d": {
+    "key": "full-body-3d",
+    "name": "Full body 3 días",
+    "description": "Programa de 12 semanas con tres sesiones de cuerpo completo (lunes, miércoles y viernes). Ideal para empezar o retomar el gimnasio con poco tiempo: cada sesión trabaja pierna, empuje y tirón, con una semana de descarga al final de cada bloque de cuatro semanas.",
+    "goals": [
+      "Fuerza",
+      "Hipertrofia",
+      "Salud general"
+    ],
+    "durationWeeks": 12,
+    "phases": [
+      {
+        "number": 1,
+        "name": "Base y técnica",
+        "startWeek": 1,
+        "endWeek": 4,
+        "goals": [
+          "Técnica de ejercicios",
+          "Tolerancia al entrenamiento",
+          "Base de fuerza"
+        ]
+      },
+      {
+        "number": 2,
+        "name": "Hipertrofia y fuerza",
+        "startWeek": 5,
+        "endWeek": 8,
+        "goals": [
+          "Desarrollo de hipertrofia",
+          "Aumento de fuerza"
+        ]
+      },
+      {
+        "number": 3,
+        "name": "Intensidad",
+        "startWeek": 9,
+        "endWeek": 12,
+        "goals": [
+          "Fuerza de mayor intensidad",
+          "Progresión de cargas"
+        ]
+      }
+    ],
+    "weeks": [
+      {
+        "weekNumber": 1,
+        "phaseNumber": 1,
+        "mainSetsMin": 2,
+        "mainSetsMax": 3,
+        "mainRepsMin": 8,
+        "mainRepsMax": 12,
+        "rirMin": 3,
+        "rirMax": 4,
+        "accessorySetsCap": 2,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 2,
+        "phaseNumber": 1,
+        "mainSetsMin": 2,
+        "mainSetsMax": 3,
+        "mainRepsMin": 8,
+        "mainRepsMax": 12,
+        "rirMin": 3,
+        "rirMax": 3,
+        "accessorySetsCap": 2,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 3,
+        "phaseNumber": 1,
+        "mainSetsMin": 3,
+        "mainSetsMax": 3,
+        "mainRepsMin": 8,
+        "mainRepsMax": 10,
+        "rirMin": 2,
+        "rirMax": 3,
+        "accessorySetsCap": 2,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 4,
+        "phaseNumber": 1,
+        "mainSetsMin": 2,
+        "mainSetsMax": 2,
+        "mainRepsMin": 8,
+        "mainRepsMax": 10,
+        "rirMin": 4,
+        "rirMax": 4,
+        "accessorySetsCap": 2,
+        "isDeload": true,
+        "cardioTargetMinutes": null,
+        "notes": "Descarga: menor volumen para asimilar el bloque."
+      },
+      {
+        "weekNumber": 5,
+        "phaseNumber": 2,
+        "mainSetsMin": 3,
+        "mainSetsMax": 3,
+        "mainRepsMin": 6,
+        "mainRepsMax": 10,
+        "rirMin": 3,
+        "rirMax": 3,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 6,
+        "phaseNumber": 2,
+        "mainSetsMin": 3,
+        "mainSetsMax": 3,
+        "mainRepsMin": 6,
+        "mainRepsMax": 10,
+        "rirMin": 2,
+        "rirMax": 3,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 7,
+        "phaseNumber": 2,
+        "mainSetsMin": 3,
+        "mainSetsMax": 4,
+        "mainRepsMin": 6,
+        "mainRepsMax": 10,
+        "rirMin": 2,
+        "rirMax": 2,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": "4 series sólo si el volumen se tolera."
+      },
+      {
+        "weekNumber": 8,
+        "phaseNumber": 2,
+        "mainSetsMin": 2,
+        "mainSetsMax": 2,
+        "mainRepsMin": 6,
+        "mainRepsMax": 10,
+        "rirMin": 4,
+        "rirMax": 4,
+        "accessorySetsCap": 2,
+        "isDeload": true,
+        "cardioTargetMinutes": null,
+        "notes": "Descarga: menor volumen para asimilar el bloque."
+      },
+      {
+        "weekNumber": 9,
+        "phaseNumber": 3,
+        "mainSetsMin": 3,
+        "mainSetsMax": 3,
+        "mainRepsMin": 4,
+        "mainRepsMax": 6,
+        "rirMin": 3,
+        "rirMax": 3,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 10,
+        "phaseNumber": 3,
+        "mainSetsMin": 3,
+        "mainSetsMax": 4,
+        "mainRepsMin": 4,
+        "mainRepsMax": 6,
+        "rirMin": 2,
+        "rirMax": 3,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 11,
+        "phaseNumber": 3,
+        "mainSetsMin": 3,
+        "mainSetsMax": 4,
+        "mainRepsMin": 4,
+        "mainRepsMax": 6,
+        "rirMin": 1,
+        "rirMax": 2,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 12,
+        "phaseNumber": 3,
+        "mainSetsMin": 2,
+        "mainSetsMax": 2,
+        "mainRepsMin": 4,
+        "mainRepsMax": 6,
+        "rirMin": 4,
+        "rirMax": 4,
+        "accessorySetsCap": 2,
+        "isDeload": true,
+        "cardioTargetMinutes": null,
+        "notes": "Descarga final antes de cambiar de programa."
+      }
+    ],
+    "templates": [
+      {
+        "key": "full_a",
+        "name": "Full body A",
+        "focus": "Sentadilla y press",
+        "type": "strength",
+        "weekday": 1,
+        "isLegDemanding": true,
+        "exercises": [
+          {
+            "exerciseKey": "back_squat",
+            "prescription": {
+              "role": "primary",
+              "baseSets": 3,
+              "baseRepsMin": 6,
+              "baseRepsMax": 8,
+              "restSeconds": 150
+            }
+          },
+          {
+            "exerciseKey": "bench_press",
+            "prescription": {
+              "role": "primary",
+              "baseSets": 3,
+              "baseRepsMin": 6,
+              "baseRepsMax": 8,
+              "restSeconds": 150
+            }
+          },
+          {
+            "exerciseKey": "chest_supported_row",
+            "prescription": {
+              "role": "secondary",
+              "baseSets": 3,
+              "baseRepsMin": 8,
+              "baseRepsMax": 10,
+              "restSeconds": 120
+            }
+          },
+          {
+            "exerciseKey": "leg_curl",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 10,
+              "baseRepsMax": 12,
+              "restSeconds": 75
+            }
+          },
+          {
+            "exerciseKey": "face_pull",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 15,
+              "baseRepsMax": 15,
+              "restSeconds": 60
+            }
+          },
+          {
+            "exerciseKey": "pallof_press",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 12,
+              "baseRepsMax": 12,
+              "restSeconds": 60,
+              "perSide": true
+            }
+          }
+        ]
+      },
+      {
+        "key": "full_b",
+        "name": "Full body B",
+        "focus": "Peso muerto y tirón",
+        "type": "strength",
+        "weekday": 3,
+        "isLegDemanding": true,
+        "exercises": [
+          {
+            "exerciseKey": "trap_bar_deadlift",
+            "prescription": {
+              "role": "primary",
+              "baseSets": 3,
+              "baseRepsMin": 5,
+              "baseRepsMax": 6,
+              "restSeconds": 150
+            }
+          },
+          {
+            "exerciseKey": "db_shoulder_press",
+            "prescription": {
+              "role": "secondary",
+              "baseSets": 3,
+              "baseRepsMin": 8,
+              "baseRepsMax": 10,
+              "restSeconds": 120
+            }
+          },
+          {
+            "exerciseKey": "lat_pulldown",
+            "prescription": {
+              "role": "secondary",
+              "baseSets": 3,
+              "baseRepsMin": 8,
+              "baseRepsMax": 10,
+              "restSeconds": 120
+            }
+          },
+          {
+            "exerciseKey": "step_up",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 8,
+              "baseRepsMax": 10,
+              "restSeconds": 90,
+              "perSide": true
+            }
+          },
+          {
+            "exerciseKey": "standing_calf_raise",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 3,
+              "baseRepsMin": 12,
+              "baseRepsMax": 15,
+              "restSeconds": 60
+            }
+          },
+          {
+            "exerciseKey": "biceps_curl",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 12,
+              "baseRepsMax": 12,
+              "restSeconds": 60
+            }
+          }
+        ]
+      },
+      {
+        "key": "full_c",
+        "name": "Full body C",
+        "focus": "Unilateral y volumen",
+        "type": "strength",
+        "weekday": 5,
+        "exercises": [
+          {
+            "exerciseKey": "bulgarian_split_squat",
+            "prescription": {
+              "role": "secondary",
+              "baseSets": 3,
+              "baseRepsMin": 8,
+              "baseRepsMax": 10,
+              "restSeconds": 120,
+              "perSide": true
+            }
+          },
+          {
+            "exerciseKey": "incline_db_press",
+            "prescription": {
+              "role": "secondary",
+              "baseSets": 3,
+              "baseRepsMin": 8,
+              "baseRepsMax": 10,
+              "restSeconds": 120
+            }
+          },
+          {
+            "exerciseKey": "seated_cable_row",
+            "prescription": {
+              "role": "secondary",
+              "baseSets": 3,
+              "baseRepsMin": 10,
+              "baseRepsMax": 12,
+              "restSeconds": 90
+            }
+          },
+          {
+            "exerciseKey": "romanian_deadlift",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 8,
+              "baseRepsMax": 10,
+              "restSeconds": 120
+            }
+          },
+          {
+            "exerciseKey": "lateral_raise",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 12,
+              "baseRepsMax": 15,
+              "restSeconds": 60
+            }
+          },
+          {
+            "exerciseKey": "triceps_extension",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 12,
+              "baseRepsMax": 12,
+              "restSeconds": 60
+            }
+          },
+          {
+            "exerciseKey": "farmers_carry",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 3,
+              "distanceMeters": 30,
+              "restSeconds": 60
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "upper-lower-4d": {
+    "key": "upper-lower-4d",
+    "name": "Torso / Pierna 4 días",
+    "description": "Programa de 12 semanas con división torso / pierna en cuatro sesiones (lunes, martes, jueves y viernes). Más volumen por grupo muscular que el full body, con descanso el miércoles y el fin de semana y una semana de descarga al final de cada bloque de cuatro semanas.",
+    "goals": [
+      "Fuerza",
+      "Hipertrofia",
+      "Estética"
+    ],
+    "durationWeeks": 12,
+    "phases": [
+      {
+        "number": 1,
+        "name": "Base y técnica",
+        "startWeek": 1,
+        "endWeek": 4,
+        "goals": [
+          "Técnica de ejercicios",
+          "Tolerancia al entrenamiento",
+          "Base de fuerza"
+        ]
+      },
+      {
+        "number": 2,
+        "name": "Hipertrofia y fuerza",
+        "startWeek": 5,
+        "endWeek": 8,
+        "goals": [
+          "Desarrollo de hipertrofia",
+          "Aumento de fuerza"
+        ]
+      },
+      {
+        "number": 3,
+        "name": "Intensidad",
+        "startWeek": 9,
+        "endWeek": 12,
+        "goals": [
+          "Fuerza de mayor intensidad",
+          "Progresión de cargas"
+        ]
+      }
+    ],
+    "weeks": [
+      {
+        "weekNumber": 1,
+        "phaseNumber": 1,
+        "mainSetsMin": 2,
+        "mainSetsMax": 3,
+        "mainRepsMin": 8,
+        "mainRepsMax": 12,
+        "rirMin": 3,
+        "rirMax": 4,
+        "accessorySetsCap": 2,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 2,
+        "phaseNumber": 1,
+        "mainSetsMin": 2,
+        "mainSetsMax": 3,
+        "mainRepsMin": 8,
+        "mainRepsMax": 12,
+        "rirMin": 3,
+        "rirMax": 3,
+        "accessorySetsCap": 2,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 3,
+        "phaseNumber": 1,
+        "mainSetsMin": 3,
+        "mainSetsMax": 3,
+        "mainRepsMin": 8,
+        "mainRepsMax": 10,
+        "rirMin": 2,
+        "rirMax": 3,
+        "accessorySetsCap": 2,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 4,
+        "phaseNumber": 1,
+        "mainSetsMin": 2,
+        "mainSetsMax": 2,
+        "mainRepsMin": 8,
+        "mainRepsMax": 10,
+        "rirMin": 4,
+        "rirMax": 4,
+        "accessorySetsCap": 2,
+        "isDeload": true,
+        "cardioTargetMinutes": null,
+        "notes": "Descarga: menor volumen para asimilar el bloque."
+      },
+      {
+        "weekNumber": 5,
+        "phaseNumber": 2,
+        "mainSetsMin": 3,
+        "mainSetsMax": 3,
+        "mainRepsMin": 6,
+        "mainRepsMax": 10,
+        "rirMin": 3,
+        "rirMax": 3,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 6,
+        "phaseNumber": 2,
+        "mainSetsMin": 3,
+        "mainSetsMax": 3,
+        "mainRepsMin": 6,
+        "mainRepsMax": 10,
+        "rirMin": 2,
+        "rirMax": 3,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 7,
+        "phaseNumber": 2,
+        "mainSetsMin": 3,
+        "mainSetsMax": 4,
+        "mainRepsMin": 6,
+        "mainRepsMax": 10,
+        "rirMin": 2,
+        "rirMax": 2,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": "4 series sólo si el volumen se tolera."
+      },
+      {
+        "weekNumber": 8,
+        "phaseNumber": 2,
+        "mainSetsMin": 2,
+        "mainSetsMax": 2,
+        "mainRepsMin": 6,
+        "mainRepsMax": 10,
+        "rirMin": 4,
+        "rirMax": 4,
+        "accessorySetsCap": 2,
+        "isDeload": true,
+        "cardioTargetMinutes": null,
+        "notes": "Descarga: menor volumen para asimilar el bloque."
+      },
+      {
+        "weekNumber": 9,
+        "phaseNumber": 3,
+        "mainSetsMin": 3,
+        "mainSetsMax": 3,
+        "mainRepsMin": 4,
+        "mainRepsMax": 6,
+        "rirMin": 3,
+        "rirMax": 3,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 10,
+        "phaseNumber": 3,
+        "mainSetsMin": 3,
+        "mainSetsMax": 4,
+        "mainRepsMin": 4,
+        "mainRepsMax": 6,
+        "rirMin": 2,
+        "rirMax": 3,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 11,
+        "phaseNumber": 3,
+        "mainSetsMin": 3,
+        "mainSetsMax": 4,
+        "mainRepsMin": 4,
+        "mainRepsMax": 6,
+        "rirMin": 1,
+        "rirMax": 2,
+        "accessorySetsCap": 3,
+        "isDeload": false,
+        "cardioTargetMinutes": null,
+        "notes": null
+      },
+      {
+        "weekNumber": 12,
+        "phaseNumber": 3,
+        "mainSetsMin": 2,
+        "mainSetsMax": 2,
+        "mainRepsMin": 4,
+        "mainRepsMax": 6,
+        "rirMin": 4,
+        "rirMax": 4,
+        "accessorySetsCap": 2,
+        "isDeload": true,
+        "cardioTargetMinutes": null,
+        "notes": "Descarga final antes de cambiar de programa."
+      }
+    ],
+    "templates": [
+      {
+        "key": "upper_1",
+        "name": "Torso A",
+        "focus": "Empuje horizontal",
+        "type": "strength",
+        "weekday": 1,
+        "exercises": [
+          {
+            "exerciseKey": "bench_press",
+            "prescription": {
+              "role": "primary",
+              "baseSets": 3,
+              "baseRepsMin": 6,
+              "baseRepsMax": 8,
+              "restSeconds": 150
+            }
+          },
+          {
+            "exerciseKey": "chest_supported_row",
+            "prescription": {
+              "role": "secondary",
+              "baseSets": 3,
+              "baseRepsMin": 8,
+              "baseRepsMax": 10,
+              "restSeconds": 120
+            }
+          },
+          {
+            "exerciseKey": "db_shoulder_press",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 8,
+              "baseRepsMax": 10,
+              "restSeconds": 90
+            }
+          },
+          {
+            "exerciseKey": "lat_pulldown",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 3,
+              "baseRepsMin": 10,
+              "baseRepsMax": 10,
+              "restSeconds": 90
+            }
+          },
+          {
+            "exerciseKey": "biceps_curl",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 12,
+              "baseRepsMax": 12,
+              "restSeconds": 60
+            }
+          },
+          {
+            "exerciseKey": "triceps_extension",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 12,
+              "baseRepsMax": 12,
+              "restSeconds": 60
+            }
+          }
+        ]
+      },
+      {
+        "key": "lower_1",
+        "name": "Pierna A",
+        "focus": "Sentadilla",
+        "type": "strength",
+        "weekday": 2,
+        "isLegDemanding": true,
+        "exercises": [
+          {
+            "exerciseKey": "back_squat",
+            "prescription": {
+              "role": "primary",
+              "baseSets": 3,
+              "baseRepsMin": 6,
+              "baseRepsMax": 8,
+              "restSeconds": 150
+            }
+          },
+          {
+            "exerciseKey": "romanian_deadlift",
+            "prescription": {
+              "role": "secondary",
+              "baseSets": 3,
+              "baseRepsMin": 8,
+              "baseRepsMax": 8,
+              "restSeconds": 120
+            }
+          },
+          {
+            "exerciseKey": "leg_curl",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 10,
+              "baseRepsMax": 12,
+              "restSeconds": 75
+            }
+          },
+          {
+            "exerciseKey": "standing_calf_raise",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 3,
+              "baseRepsMin": 12,
+              "baseRepsMax": 15,
+              "restSeconds": 60
+            }
+          },
+          {
+            "exerciseKey": "pallof_press",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 12,
+              "baseRepsMax": 12,
+              "restSeconds": 60,
+              "perSide": true
+            }
+          }
+        ]
+      },
+      {
+        "key": "upper_2",
+        "name": "Torso B",
+        "focus": "Empuje inclinado y tirón vertical",
+        "type": "strength",
+        "weekday": 4,
+        "exercises": [
+          {
+            "exerciseKey": "incline_db_press",
+            "prescription": {
+              "role": "primary",
+              "baseSets": 3,
+              "baseRepsMin": 8,
+              "baseRepsMax": 10,
+              "restSeconds": 120
+            }
+          },
+          {
+            "exerciseKey": "assisted_pull_up",
+            "prescription": {
+              "role": "secondary",
+              "baseSets": 3,
+              "baseRepsMin": 8,
+              "baseRepsMax": 10,
+              "restSeconds": 120
+            }
+          },
+          {
+            "exerciseKey": "seated_cable_row",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 3,
+              "baseRepsMin": 10,
+              "baseRepsMax": 12,
+              "restSeconds": 90
+            }
+          },
+          {
+            "exerciseKey": "lateral_raise",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 12,
+              "baseRepsMax": 15,
+              "restSeconds": 60
+            }
+          },
+          {
+            "exerciseKey": "face_pull",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 15,
+              "baseRepsMax": 15,
+              "restSeconds": 60
+            }
+          },
+          {
+            "exerciseKey": "push_up",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 10,
+              "baseRepsMax": 12,
+              "restSeconds": 60
+            }
+          }
+        ]
+      },
+      {
+        "key": "lower_2",
+        "name": "Pierna B",
+        "focus": "Peso muerto y unilateral",
+        "type": "strength",
+        "weekday": 5,
+        "isLegDemanding": true,
+        "exercises": [
+          {
+            "exerciseKey": "trap_bar_deadlift",
+            "prescription": {
+              "role": "primary",
+              "baseSets": 3,
+              "baseRepsMin": 5,
+              "baseRepsMax": 6,
+              "restSeconds": 150
+            }
+          },
+          {
+            "exerciseKey": "leg_press",
+            "prescription": {
+              "role": "secondary",
+              "baseSets": 3,
+              "baseRepsMin": 10,
+              "baseRepsMax": 10,
+              "restSeconds": 120
+            }
+          },
+          {
+            "exerciseKey": "bulgarian_split_squat",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 8,
+              "baseRepsMax": 8,
+              "restSeconds": 90,
+              "perSide": true
+            }
+          },
+          {
+            "exerciseKey": "seated_soleus_raise",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 3,
+              "baseRepsMin": 12,
+              "baseRepsMax": 15,
+              "restSeconds": 60
+            }
+          },
+          {
+            "exerciseKey": "copenhagen_short",
+            "prescription": {
+              "role": "accessory",
+              "baseSets": 2,
+              "baseRepsMin": 6,
+              "baseRepsMax": 6,
+              "perSide": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

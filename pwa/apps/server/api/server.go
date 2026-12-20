@@ -78,6 +78,10 @@ type Server struct {
 	// aiInflight counts AI generations running per user, so concurrent requests cannot exceed the quota.
 	aiMu       sync.Mutex
 	aiInflight map[string]int
+	// oauthRegs limits OAuth client registrations per IP; mcpCalls limits MCP requests per user.
+	oauthRegs  *limiter
+	mcpCalls   *limiter
+	mcpHandler http.Handler
 }
 
 const cookieName = "forge_session"
@@ -150,7 +154,9 @@ func New(db DB, cfg Config) *Server {
 	if cfg.Log == nil {
 		cfg.Log = slog.New(slog.DiscardHandler)
 	}
-	s := &Server{db: db, cfg: cfg, log: cfg.Log, mux: http.NewServeMux(), auth: newLimiter(10, time.Minute), clientErrs: newLimiter(30, time.Minute), aiInflight: map[string]int{}}
+	s := &Server{db: db, cfg: cfg, log: cfg.Log, mux: http.NewServeMux(), auth: newLimiter(10, time.Minute), clientErrs: newLimiter(30, time.Minute), aiInflight: map[string]int{},
+		oauthRegs: newLimiter(20, time.Hour), mcpCalls: newLimiter(120, time.Minute)}
+	s.mcpHandler = s.newMCPHandler()
 	s.routes()
 	return s
 }
@@ -272,6 +278,10 @@ func (s *Server) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 		s.logRequest(req, w, id, uid, time.Since(start))
 	}()
 	s.securityHeaders(w.Header())
+	if isOAuthPath(req.URL.Path) {
+		s.serveOAuth(w, req)
+		return
+	}
 	if !strings.HasPrefix(req.URL.Path, "/api/") {
 		s.serveWeb(w, req)
 		return

@@ -41,6 +41,7 @@ func (s *Server) routes() {
 	h("POST /api/programs/{id}/duplicate", s.duplicateProgram)
 	h("POST /api/programs/drafts", s.draftFromBlueprint)
 	h("POST /api/programs/{id}/archive", s.archiveProgram)
+	h("DELETE /api/programs/{id}", s.deleteProgram)
 	h("GET /api/coach/programs", s.coachPrograms)
 	h("POST /api/coach/programs", s.createCoachProgram)
 	h("POST /api/coach/athletes/{athleteId}/assign", s.assignProgram)
@@ -54,6 +55,13 @@ func (s *Server) routes() {
 	h("GET /api/ai/weekly/{weekStart}", s.getWeekly)
 	h("POST /api/ai/weekly/{weekStart}", s.postWeekly)
 	h("POST /api/ai/program", s.postAIProgram)
+
+	// Connections for other assistants: OAuth consent and personal keys (oauth.go, mcp.go)
+	h("GET /api/oauth/authorize", s.describeAuthorize)
+	h("POST /api/oauth/authorize", s.answerAuthorize)
+	h("GET /api/mcp/connections", s.listConnections)
+	h("POST /api/mcp/keys", s.createKey)
+	h("DELETE /api/mcp/connections/{id}", s.deleteConnection)
 
 	// Onboarding & athlete
 	h("POST /api/onboarding", s.onboarding)

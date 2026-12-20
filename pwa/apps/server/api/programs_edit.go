@@ -735,6 +735,28 @@ func (s *Server) archiveProgram(r *request) (any, error) {
 		where id = $2 returning `+programColumns, now(), id))
 }
 
+// deleteProgram removes a draft that was never started, such as an AI program the
+// athlete discards after the preview. Anything else is archived instead.
+func (s *Server) deleteProgram(r *request) (any, error) {
+	id, err := r.param("id")
+	if err != nil {
+		return nil, err
+	}
+	if _, err := s.accessProgram(r, id); err != nil {
+		return nil, err
+	}
+	tag, err := s.db.Exec(r.Context(), `delete from training_programs p where p.id = $1 and p.status = 'draft'
+		and not exists (select 1 from scheduled_workouts w where w.program_id = p.id)
+		and not exists (select 1 from workout_sessions x where x.program_id = p.id)`, id)
+	if err != nil {
+		return nil, err
+	}
+	if tag.RowsAffected() == 0 {
+		return nil, conflict("program_not_draft", "Only a draft that was never started can be deleted: archive it instead.")
+	}
+	return map[string]bool{"ok": true}, nil
+}
+
 // ── Coach library ───────────────────────────────────────────────────────────
 
 func (s *Server) coachPrograms(r *request) (any, error) {

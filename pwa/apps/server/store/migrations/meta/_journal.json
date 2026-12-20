@@ -50,6 +50,13 @@
       "when": 1797789763939,
       "tag": "0006_ai_failures",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797876163939,
+      "tag": "0007_mcp",
+      "breakpoints": true
     }
   ]
 }

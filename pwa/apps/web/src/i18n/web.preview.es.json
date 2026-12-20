@@ -1,0 +1,20 @@
+{
+  "previewTitle": "Vista previa",
+  "previewIntro": "Así quedaría tu programa. Revisa cada semana: no se añade a tu calendario hasta que pulses Empezar.",
+  "previewNotDraft": "Este programa ya está en uso o pausado. Los ajustes se guardan desde el editor.",
+  "previewWeeks": "Semanas del programa",
+  "previewSessionsPerWeek": "{count, plural, =1{1 sesión por semana} other{{count} sesiones por semana}}",
+  "previewMinutes": "~{minutes} min",
+  "previewRest": "descanso {seconds} s",
+  "previewExtraSets": "+{count} opcional",
+  "previewNothingThisWeek": "Sin ejercicios esta semana.",
+  "previewStart": "Empezar",
+  "previewEdit": "Ajustar",
+  "previewRegenerate": "Generar otro",
+  "previewDiscard": "Descartar",
+  "previewDiscardTitle": "¿Descartar este programa?",
+  "previewDiscardBody": "Se borrará este borrador. No afecta a tu programa actual ni a tu historial.",
+  "previewRegenerateTitle": "¿Generar otro programa?",
+  "previewRegenerateBody": "Se borrará este borrador y volverás a la pantalla de la IA. La nueva generación cuenta para tu límite diario.",
+  "previewDiscarded": "Programa descartado."
+}

@@ -41,7 +41,7 @@ export default defineConfig({
         // the app itself (persisted query cache + offline mutation queue).
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/mcp$/, /^\/\.well-known\//, /^\/oauth\/(token|register|revoke)$/],
         cleanupOutdatedCaches: true,
         // Web Push handlers (push, notificationclick) live in public/push-sw.js.
         importScripts: ['/push-sw.js'],
@@ -50,7 +50,11 @@ export default defineConfig({
   ],
   server: {
     port: 5180,
-    proxy: { '/api': { target: 'http://localhost:3000', changeOrigin: false } },
+    proxy: {
+      '/api': { target: 'http://localhost:3000', changeOrigin: false },
+      // MCP and OAuth for other assistants (/oauth/authorize is a page of the app).
+      '^/(mcp|\\.well-known/oauth-.*|oauth/(token|register|revoke))$': { target: 'http://localhost:3000', changeOrigin: false },
+    },
   },
   preview: { port: 5180, proxy: { '/api': { target: 'http://localhost:3000' } } },
   build: { target: 'es2022', sourcemap: false, chunkSizeWarningLimit: 700 },

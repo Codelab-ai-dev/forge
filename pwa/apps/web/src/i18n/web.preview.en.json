@@ -1,0 +1,20 @@
+{
+  "previewTitle": "Preview",
+  "previewIntro": "This is how your program would look. Check each week: it does not go into your calendar until you tap Start.",
+  "previewNotDraft": "This program is already in use or paused. Adjustments are saved from the editor.",
+  "previewWeeks": "Program weeks",
+  "previewSessionsPerWeek": "{count, plural, =1{1 session per week} other{{count} sessions per week}}",
+  "previewMinutes": "~{minutes} min",
+  "previewRest": "rest {seconds} s",
+  "previewExtraSets": "+{count} optional",
+  "previewNothingThisWeek": "No exercises this week.",
+  "previewStart": "Start",
+  "previewEdit": "Adjust",
+  "previewRegenerate": "Generate another",
+  "previewDiscard": "Discard",
+  "previewDiscardTitle": "Discard this program?",
+  "previewDiscardBody": "This draft will be deleted. Your current program and history are not affected.",
+  "previewRegenerateTitle": "Generate another program?",
+  "previewRegenerateBody": "This draft will be deleted and you will go back to the AI screen. The new generation counts toward your daily limit.",
+  "previewDiscarded": "Program discarded."
+}

@@ -26,7 +26,7 @@ import { useToast } from '../ui/toast.tsx';
 const nextMonday = (d: LocalDate) => (isoWeekday(d) === 1 ? d : addDays(d, 8 - isoWeekday(d)));
 
 /** Runs a program change (online only) and refreshes everything derived from it. */
-function useProgramAction() {
+export function useProgramAction() {
   const { t, shortDate } = useI18n();
   const qc = useQueryClient();
   const toast = useToast();
@@ -54,7 +54,7 @@ function useProgramAction() {
 }
 
 /** Start date picker shared by "use", "activate" and "restart". */
-function StartSheet({
+export function StartSheet({
   open,
   title,
   busy,
@@ -246,7 +246,7 @@ function TemplatesSheet({ onClose, onUse }: { onClose: () => void; onUse: (key: 
   );
 }
 
-/** Creates a draft with the AI from the profile and opens it in the editor. */
+/** Creates a draft with the AI from the profile and opens its preview. */
 function AiProgramSheet({ onClose }: { onClose: () => void }) {
   const { t } = useI18n();
   const navigate = useNavigate();
@@ -264,7 +264,7 @@ function AiProgramSheet({ onClose }: { onClose: () => void }) {
     >
       <div className="stack-lg">
         <p className="muted body-sm">{t('aiProgramNewBody')}</p>
-        <AiProgramForm submitLabel={t('aiProgramOpenEditor')} onCreated={(program) => navigate(`/programs/${program.id}/edit`)} />
+        <AiProgramForm submitLabel={t('aiProgramOpenPreview')} onCreated={(program) => navigate(`/programs/${program.id}/preview`)} />
       </div>
     </Dialog>
   );

@@ -298,6 +298,22 @@ describe('duplicate and archive', () => {
     expect((await c.get<ProgramDto[]>('/api/programs')).body.find((x) => x.id === p.id)!.status).toBe('archived');
   });
 
+  test('delete: only a draft that was never started', async () => {
+    const p = await draft(c, 'full-body-3d');
+    expect((await c.del(`/api/programs/${p.id}`)).status).toBe(200);
+    expect((await c.get(`/api/programs/${p.id}/document`)).status).toBe(404);
+    expect((await c.get<ProgramDto[]>('/api/programs')).body.map((x) => x.id)).not.toContain(p.id);
+    const active = await c.del(`/api/programs/${await activeProgramId(c)}`);
+    expect(active.status).toBe(409);
+    expect(active.body).toMatchObject({ error: 'program_not_draft' });
+    // Paused after being started: archived, never deleted.
+    const q = await draft(c, 'full-body-3d');
+    const old = await activeProgramId(c);
+    expect((await c.post(`/api/programs/${q.id}/start`, { start: '2026-10-19' })).status).toBe(200);
+    expect((await c.del(`/api/programs/${old}`)).status).toBe(409);
+    expect((await c.del(`/api/programs/${newId()}`)).status).toBe(404);
+  });
+
   test("another athlete cannot read or change someone else's program", async () => {
     const id = await activeProgramId(c);
     const doc = await getDoc(c, id);
@@ -307,6 +323,7 @@ describe('duplicate and archive', () => {
     expect((await save(other, id, doc)).status).toBe(404);
     expect((await other.post(`/api/programs/${id}/duplicate`, { name: 'x' })).status).toBe(404);
     expect((await other.post(`/api/programs/${id}/archive`)).status).toBe(404);
+    expect((await other.del(`/api/programs/${id}`)).status).toBe(404);
     expect((await c.get(`/api/programs/${newId()}/document`)).status).toBe(404);
     expect((await new Client().get(`/api/programs/${id}/document`)).status).toBe(401);
   });

@@ -41,6 +41,7 @@ func (s *Server) routes() {
 	h("POST /api/programs/{id}/duplicate", s.duplicateProgram)
 	h("POST /api/programs/drafts", s.draftFromBlueprint)
 	h("POST /api/programs/{id}/archive", s.archiveProgram)
+	h("DELETE /api/programs/{id}", s.deleteProgram)
 	h("GET /api/coach/programs", s.coachPrograms)
 	h("POST /api/coach/programs", s.createCoachProgram)
 	h("POST /api/coach/athletes/{athleteId}/assign", s.assignProgram)

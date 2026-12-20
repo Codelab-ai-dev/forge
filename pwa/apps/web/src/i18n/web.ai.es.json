@@ -41,16 +41,10 @@
   "aiProgramNotes": "Notas para la IA (opcional)",
   "aiProgramNotesHelp": "Por ejemplo: no tengo barra, quiero 45 minutos como máximo. {count}/500",
   "aiProgramCreate": "Crear programa",
-  "aiProgramReady": "Tu programa está listo",
-  "aiProgramGoals": "Objetivos: {goals}",
-  "aiProgramStart": "Empezar",
-  "aiProgramEdit": "Editar",
-  "aiProgramStartDate": "Fecha de inicio",
   "aiProgramBuiltIn": "Elegir un programa predefinido",
   "aiProgramSkip": "Ahora no",
   "aiProgramRetry": "Reintentar",
-  "aiProgramStarted": "Programa iniciado.",
   "aiProgramNew": "Crear con IA",
-  "aiProgramNewBody": "Genera un borrador a partir de tu perfil y tus notas; lo abrirás en el editor.",
-  "aiProgramOpenEditor": "Crear y abrir en el editor"
+  "aiProgramNewBody": "Genera un programa a partir de tu perfil y tus notas. Lo verás antes de guardarlo en tu calendario y podrás ajustarlo.",
+  "aiProgramOpenPreview": "Crear y ver vista previa"
 }

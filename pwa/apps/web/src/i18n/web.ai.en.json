@@ -41,16 +41,10 @@
   "aiProgramNotes": "Notes for the AI (optional)",
   "aiProgramNotesHelp": "For example: I have no barbell, 45 minutes at most. {count}/500",
   "aiProgramCreate": "Create program",
-  "aiProgramReady": "Your program is ready",
-  "aiProgramGoals": "Goals: {goals}",
-  "aiProgramStart": "Start",
-  "aiProgramEdit": "Edit",
-  "aiProgramStartDate": "Start date",
   "aiProgramBuiltIn": "Pick a built-in program",
   "aiProgramSkip": "Not now",
   "aiProgramRetry": "Try again",
-  "aiProgramStarted": "Program started.",
   "aiProgramNew": "Create with AI",
-  "aiProgramNewBody": "Generates a draft from your profile and notes; you will open it in the editor.",
-  "aiProgramOpenEditor": "Create and open in editor"
+  "aiProgramNewBody": "Builds a program from your profile and notes. You will see it before it goes into your calendar, and you can adjust it.",
+  "aiProgramOpenPreview": "Create and preview"
 }

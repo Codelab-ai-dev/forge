@@ -8,7 +8,7 @@ import {
   type SaveProgramRequest,
 } from '@forge/domain';
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
-import { get, post, put } from './http.ts';
+import { get, post, put, del } from './http.ts';
 import { keys } from './queries.ts';
 
 export const programKeys = {
@@ -97,6 +97,15 @@ export function useArchiveProgram() {
   return useMutation({
     mutationFn: (id: string) => post<ProgramDto>(`/api/programs/${id}/archive`),
     onSuccess: (_, id) => invalidateProgramData(qc, id),
+  });
+}
+
+/** Deletes a draft that was never started (discarding an AI program). */
+export function useDeleteDraft() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => del<{ ok: boolean }>(`/api/programs/${id}`),
+    onSuccess: () => invalidateProgramData(qc),
   });
 }
 

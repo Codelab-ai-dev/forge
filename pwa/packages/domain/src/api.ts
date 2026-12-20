@@ -726,6 +726,8 @@ export interface ClientErrorReport {
 // POST /api/programs/drafts              { blueprintKey } → ProgramDto (201; imports a built-in as a 'draft' of
 //                                         the caller's athlete, not started; 400 unknown_program)
 // POST /api/programs/:id/archive         → ProgramDto (status 'archived'; 409 program_active for the active one)
+// DELETE /api/programs/:id               → { ok: true }: deletes a draft that was never started (discarding an
+//                                         AI program after its preview); 409 program_not_draft otherwise
 //
 // Coach library (requires isCoach, else 403 not_coach):
 // GET  /api/coach/programs               → ProgramDto[] (owner_user_id = caller, athlete_id null, not archived)

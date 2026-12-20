@@ -14,7 +14,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useAppPath, useReadOnly } from './coach/CoachContext.tsx';
 import { v7 as uuidv7 } from 'uuid';
-import { useActivityLogged, useCardioLogged, useOpenSession, usePlan, useScheduled } from '../api/queries.ts';
+import { useActivityLogged, useCardioLogged, useExercises, useMobility, useOpenSession, usePlan, useScheduled } from '../api/queries.ts';
 import { useActiveProgramState } from '../app/programState.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { label } from '../i18n/labels.ts';
@@ -23,6 +23,8 @@ import { useSessionActions } from '../offline/sessionActions.ts';
 import { AppBar, AsyncView, ConfirmDialog, Dialog, EmptyState, SectionCard, StatusPill } from '../ui/components.tsx';
 import { ScheduledPill } from '../ui/session.tsx';
 import { useToast } from '../ui/toast.tsx';
+import { ExerciseGuide } from './live/ExerciseGuide.tsx';
+import '../styles/live.css';
 
 const range = (a: number | null, b: number | null) => {
   if (a == null && b == null) return '';
@@ -40,6 +42,9 @@ export function SessionPlanScreen() {
   const path = useAppPath();
   const readOnly = useReadOnly();
   const plan = usePlan(id);
+  // Cache the instructions now, so "how to do it" also works offline at the gym.
+  useExercises();
+  useMobility();
   const scheduled = useScheduled(id).data;
   const [menu, setMenu] = useState(false);
   const type = plan.data?.type;
@@ -182,6 +187,9 @@ function ExerciseTile({ exercise }: { exercise: PlannedExercise }) {
           </p>
         ))}
       {exercise.notes ? <p className="body-sm" style={{ marginTop: 'var(--space-1)' }}>{exercise.notes}</p> : null}
+      <div style={{ marginTop: 'var(--space-3)' }}>
+        <ExerciseGuide exerciseId={exercise.exerciseId} name={exercise.name} isMobility={exercise.isMobility} />
+      </div>
     </article>
   );
 }

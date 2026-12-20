@@ -71,6 +71,9 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+.guide-chip {
+  min-height: var(--touch);
+}
 .replaces {
   display: block;
   font-size: 0.8125rem;

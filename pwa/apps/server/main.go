@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"strconv"
 	"strings"
 	"syscall"
 	"time"
@@ -169,6 +170,17 @@ func run(log *slog.Logger) error {
 		log.Info("email enabled", "public_url", publicURL)
 	}
 
+	var groq *api.Groq
+	if key := os.Getenv("GROQ_API_KEY"); key != "" {
+		groq = api.NewGroq(api.GroqConfig{APIKey: key, Model: env("GROQ_MODEL", api.DefaultGroqModel),
+			BaseURL: env("GROQ_BASE_URL", api.DefaultGroqBaseURL), Log: log})
+		log.Info("ai analysis enabled", "model", groq.Model())
+	}
+	aiLimit, err := strconv.Atoi(env("AI_DAILY_LIMIT", "20"))
+	if err != nil || aiLimit < 1 {
+		return errors.New("AI_DAILY_LIMIT must be a positive integer")
+	}
+
 	handler := api.New(pool, api.Config{
 		SecureCookies:     secure,
 		AllowRegistration: env("ALLOW_REGISTRATION", "true") == "true",
@@ -178,6 +190,8 @@ func run(log *slog.Logger) error {
 		Push:              push,
 		Mailer:            mailer,
 		PublicURL:         publicURL,
+		Groq:              groq,
+		AIDailyLimit:      aiLimit,
 		Log:               log,
 	})
 	addr := net.JoinHostPort(env("HOST", "0.0.0.0"), env("PORT", "3000"))

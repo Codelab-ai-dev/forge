@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"errors"
 	"strconv"
 	"time"
@@ -183,6 +184,11 @@ func (s *Server) weeklyProgress(r *request) (any, error) {
 		}
 		today = v
 	}
+	return computeWeeklyProgress(r.Context(), s.db, a, today, weeks)
+}
+
+// computeWeeklyProgress buckets the last `weeks` ISO weeks ending with the week of `today`, oldest first.
+func computeWeeklyProgress(ctx context.Context, db DB, a *athleteDto, today string, weeks int) ([]weeklyProgress, error) {
 	thisMonday := domain.AddDays(today, -(domain.IsoWeekday(today) - 1))
 	first := domain.AddDays(thisMonday, -7*(weeks-1))
 
@@ -193,11 +199,10 @@ func (s *Server) weeklyProgress(r *request) (any, error) {
 		out[i] = weeklyProgress{WeekStart: Date(start), Unit: preferredUnit(a)}
 		index[start] = i
 	}
-	ctx := r.Context()
 	unit := preferredUnit(a)
 
 	// Strength work: completed sets with weight and reps (sessions not cancelled).
-	vals, err := weekValues(s.db.Query(ctx, `select date_trunc('week', ws.performed_on)::date,
+	vals, err := weekValues(db.Query(ctx, `select date_trunc('week', ws.performed_on)::date,
 		coalesce(sum(w * st.reps) filter (where w is not null and st.reps is not null), 0)::float8,
 		(count(*) filter (where w is not null and st.reps is not null))::float8
 		from workout_sessions ws
@@ -215,7 +220,7 @@ func (s *Server) weeklyProgress(r *request) (any, error) {
 		}
 	}
 	// Finished strength sessions.
-	vals, err = weekValues(s.db.Query(ctx, `select date_trunc('week', performed_on)::date, count(*)::float8, 0::float8
+	vals, err = weekValues(db.Query(ctx, `select date_trunc('week', performed_on)::date, count(*)::float8, 0::float8
 		from workout_sessions where athlete_id = $1 and performed_on >= $2::date and session_type = 'strength'
 		and status in ('completed', 'partial') group by 1`, a.ID, first))
 	if err != nil {
@@ -227,7 +232,7 @@ func (s *Server) weeklyProgress(r *request) (any, error) {
 		}
 	}
 	// Cardio minutes.
-	vals, err = weekValues(s.db.Query(ctx, `select date_trunc('week', performed_on)::date,
+	vals, err = weekValues(db.Query(ctx, `select date_trunc('week', performed_on)::date,
 		round(sum(duration_seconds) / 60.0)::float8, 0::float8
 		from cardio_sessions where athlete_id = $1 and performed_on >= $2::date group by 1`, a.ID, first))
 	if err != nil {
@@ -239,7 +244,7 @@ func (s *Server) weeklyProgress(r *request) (any, error) {
 		}
 	}
 	// Plan adherence in the active program's current cycle (rest days are not sessions).
-	vals, err = weekValues(s.db.Query(ctx, `select date_trunc('week', sw.scheduled_date)::date, count(*)::float8,
+	vals, err = weekValues(db.Query(ctx, `select date_trunc('week', sw.scheduled_date)::date, count(*)::float8,
 		(count(*) filter (where sw.status in ('completed', 'partial')))::float8
 		from scheduled_workouts sw join training_programs p on p.id = sw.program_id and p.cycle = sw.cycle
 		where p.athlete_id = $1 and p.status = 'active' and sw.session_type <> 'rest' and sw.scheduled_date >= $2::date

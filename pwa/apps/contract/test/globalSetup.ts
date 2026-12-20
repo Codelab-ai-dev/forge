@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import postgres from 'postgres';
 import type { TestProject } from 'vitest/node';
+import { startFakeGroq } from './fakeGroq.ts';
 import { startFakeSmtp } from './fakeSmtp.ts';
 
 /**
@@ -44,6 +45,11 @@ export default async function setup(project: TestProject) {
   writeFileSync(mailFile, '');
   const smtp = await startFakeSmtp(mailFile);
 
+  // Fake Groq: every request it receives is appended to groq.jsonl.
+  const groqFile = join(tmp, 'groq.jsonl');
+  writeFileSync(groqFile, '');
+  const groq = await startFakeGroq(groqFile);
+
   const port = await freePort();
   const child: ChildProcess = spawn(bin, [], {
     env: {
@@ -63,6 +69,9 @@ export default async function setup(project: TestProject) {
       SMTP_TLS: 'none',
       SMTP_FROM: 'FORGE <no-reply@forge.test>',
       PUBLIC_URL: 'http://forge.test',
+      GROQ_API_KEY: 'test',
+      GROQ_BASE_URL: `http://127.0.0.1:${groq.port}`,
+      AI_DAILY_LIMIT: '5',
     },
     stdio: ['ignore', 'inherit', 'inherit'],
   });
@@ -72,6 +81,7 @@ export default async function setup(project: TestProject) {
       await new Promise((r) => child.once('exit', r));
     }
     smtp.server.close();
+    groq.server.close();
     await admin.unsafe(`drop database if exists ${dbName} with (force)`);
     await admin.end();
     rmSync(tmp, { recursive: true, force: true });
@@ -90,6 +100,7 @@ export default async function setup(project: TestProject) {
   project.provide('forgeUrl', base);
   project.provide('forgeDb', url.toString());
   project.provide('mailFile', mailFile);
+  project.provide('groqFile', groqFile);
   return teardown;
 }
 
@@ -98,5 +109,6 @@ declare module 'vitest' {
     forgeUrl: string;
     forgeDb: string;
     mailFile: string;
+    groqFile: string;
   }
 }

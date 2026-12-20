@@ -36,6 +36,11 @@ services:
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_FROM: ${SMTP_FROM:-}
+      # AI analysis (Groq). Empty GROQ_API_KEY = off. Data is sent to Groq only after the user consents.
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      GROQ_BASE_URL: ${GROQ_BASE_URL:-https://api.groq.com/openai/v1}
+      AI_DAILY_LIMIT: ${AI_DAILY_LIMIT:-20}
     # Reached only through Coolify's proxy (HTTPS); no host port is published.
     expose:
       - "3000"

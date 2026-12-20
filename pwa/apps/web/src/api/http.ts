@@ -73,6 +73,7 @@ export async function api<T>(
   path: string,
   body?: unknown,
   headers: Record<string, string> = {},
+  timeoutMs: number = TIMEOUT_MS,
 ): Promise<T> {
   const extra = { ...actingHeaders(method, path, actingAthleteId), ...headers };
   let res: Response;
@@ -86,7 +87,7 @@ export async function api<T>(
         ...extra,
       },
       body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (e) {
     throw new NetworkError(e);

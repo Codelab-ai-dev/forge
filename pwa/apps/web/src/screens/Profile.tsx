@@ -15,6 +15,7 @@ import { useToast } from '../ui/toast.tsx';
 import '../styles/alerts.css';
 import { AccountSection } from './account/AccountSection.tsx';
 import { CoachSection } from './coach/CoachSection.tsx';
+import { AiConsentSetting } from './ai/AiConsentSetting.tsx';
 import { ProfileForm, toProfileInput, useProfileForm, valuesFrom } from './ProfileForm.tsx';
 
 export function ProfileScreen() {
@@ -67,6 +68,7 @@ export function ProfileScreen() {
         </nav>
         <CoachSection />
         <DeviceSettings />
+        <AiConsentSetting />
         <AccountSection />
         <p className="muted body-sm">{t('disclaimer')}</p>
       </main>

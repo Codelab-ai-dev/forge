@@ -883,3 +883,96 @@ export interface AthleteCoachDto {
   coachEmail: string;
   linkedAt: Iso;
 }
+
+// ── AI analysis (Groq) ──────────────────────────────────────────────────────
+//
+// Optional. Enabled when the server has GROQ_API_KEY (model: GROQ_MODEL, default
+// "openai/gpt-oss-120b"; base URL GROQ_BASE_URL, default "https://api.groq.com/openai/v1").
+// Analyses are generated only on demand (POST), stored, and returned by GET until
+// generated again (a new POST replaces the stored one). Generating sends the athlete's
+// profile and training data (no email, no user id) to Groq; it needs the user's
+// consent first.
+//
+// GET  /api/ai/config                    → AiConfigDto (session required; `consented` is the caller's)
+// POST /api/ai/consent                   { consent: boolean } → AiConfigDto (true records consent now, false withdraws it)
+//
+// Generation (POST) rules, in order: 503 ai_disabled when not configured; 403 coach_read_only with
+// X-Forge-Athlete (coaches never generate); 403 ai_consent_required without consent; 429 ai_quota
+// after AI_DAILY_LIMIT generations (default 20, all kinds together) by the user in the last 24 h;
+// 502 ai_unavailable when Groq fails, times out (60 s per attempt, 80 s in all) or returns output that
+// is not valid after one retry. Nothing is stored then and the quota is not used up, but failures have
+// their own cap: AI_DAILY_LIMIT of them in 24 h also give 429 ai_quota (and `remaining` 0).
+//
+// Session summary (strength sessions with status completed or partial; others → 409 session_not_finished;
+// not the athlete's → 404):
+// GET  /api/ai/sessions/:sessionId/summary   → AiAnalysisDto | null
+// POST /api/ai/sessions/:sessionId/summary   AiGenerateRequest → AiAnalysisDto (201)
+//      Input: the session's exercises and sets (planned and done), notes, the previous performance of
+//      each exercise, that day's recovery check-in, and the athlete profile.
+//
+// Weekly report (:weekStart is a Monday, else 400 invalid_request; a week starting after `today` → 400):
+// GET  /api/ai/weekly                        → AiAnalysisDto[] (kind 'week', newest weekStart first, at most 26)
+// GET  /api/ai/weekly/:weekStart             → AiAnalysisDto | null
+// POST /api/ai/weekly/:weekStart             AiGenerateRequest → AiAnalysisDto (201)
+//      Input: that week's sessions (strength summary per exercise, cardio, activities), scheduled vs
+//      done, recovery check-ins, the previous 3 weeks' WeeklyProgressDto, and the athlete profile.
+//
+// Coaches read analyses with X-Forge-Athlete like any athlete-scoped GET.
+//
+// AI program (requires an athlete; same generation rules):
+// POST /api/ai/program                   AiProgramRequest → ProgramDto (201)
+//      Builds a program from the athlete's profile (goals, experience, gym days, cardio baseline,
+//      sport, injuries) and `notes`. The model picks exercises only from the caller's library; the
+//      server turns its answer into a ProgramDocument and validates it like PUT /api/programs/:id/document
+//      (an invalid answer counts as a failed attempt: one retry, then 502 ai_unavailable). The result is a
+//      'draft' program of the athlete (not started), with goals from the profile; the client may edit
+//      it and starts it with POST /api/programs/:id/start. Used by onboarding (after POST /api/onboarding
+//      with program null) and by the programs screen.
+
+export type AiLocale = 'es' | 'en';
+export type AiAnalysisKind = 'session' | 'week';
+
+export interface AiConfigDto {
+  enabled: boolean;
+  /** Model id, when enabled. */
+  model: string | null;
+  consented: boolean;
+  /** Generations allowed per rolling 24 h, and how many the caller has left. */
+  dailyLimit: number;
+  remaining: number;
+}
+
+export interface AiGenerateRequest {
+  /** Language of the generated text. */
+  locale: AiLocale;
+}
+
+export interface AiProgramRequest extends AiGenerateRequest {
+  /** Extra wishes in free text (≤ 500 chars), e.g. "no tengo barra", "quiero 45 min máximo". */
+  notes: string | null;
+}
+
+/** Generated text, structured for display. Plain text, no markdown. */
+export interface AiReport {
+  /** One sentence. */
+  headline: string;
+  /** 2–4 sentences. */
+  summary: string;
+  /** What went well (0–5 items). */
+  highlights: string[];
+  /** Risks or things to watch: fatigue, pain, missed sessions, stalls (0–5 items). */
+  concerns: string[];
+  /** Concrete next steps (1–5 items). */
+  recommendations: string[];
+}
+
+export interface AiAnalysisDto {
+  id: string;
+  kind: AiAnalysisKind;
+  /** Session id for 'session', week start (Monday) for 'week'. */
+  refKey: string;
+  locale: AiLocale;
+  report: AiReport;
+  model: string;
+  createdAt: Iso;
+}

@@ -32,6 +32,7 @@ import {
   type ExerciseMetric,
 } from './progress/helpers.ts';
 import { WeightDialog } from './progress/WeightDialog.tsx';
+import { AiSavedReports, AiSessionPanel, AiWeekPanel } from './ai/AiPanels.tsx';
 import '../styles/progress.css';
 
 type Tab = 'overview' | 'exercises' | 'history' | 'weight';
@@ -116,6 +117,7 @@ function WeeklyOverview({ weeks }: { weeks: WeeklyProgressDto[] }) {
           {w.scheduled > 0 ? t('pgSessionsOfScheduled', { done: w.done, scheduled: w.scheduled }) : t('pgNoneScheduled', { count: w.strengthSessions })}
         </p>
       </SectionCard>
+      <AiWeekPanel weekStart={w.weekStart} />
       <SectionCard title={t('pgLastWeeks', { count: weeks.length })}>
         <div className="metrics">
           <MetricTile value={total.scheduled > 0 ? `${total.done}/${total.scheduled}` : '—'} caption={t('pgSessionsDone')} />
@@ -124,6 +126,7 @@ function WeeklyOverview({ weeks }: { weeks: WeeklyProgressDto[] }) {
         </div>
         {total.scheduled === 0 ? <p className="body-sm muted" style={{ marginTop: 'var(--space-2)' }}>{t('pgNoProgramHint')}</p> : null}
       </SectionCard>
+      <AiSavedReports />
     </div>
   );
 }
@@ -402,6 +405,7 @@ export function SessionHistoryScreen() {
                     <p style={{ whiteSpace: 'pre-wrap' }}>{session.notes}</p>
                   </SectionCard>
                 ) : null}
+                {session.status === 'completed' || session.status === 'partial' ? <AiSessionPanel sessionId={session.id} /> : null}
                 {withSets.length === 0 ? <EmptyState icon={Dumbbell} title={t('pgNoSets')} /> : withSets.map((e) => <ExerciseBlock key={e.row.id} ex={e} />)}
               </div>
             );

@@ -48,11 +48,12 @@ A single image (`Dockerfile`) serves the PWA and the API on the same domain, so 
    - `COOKIE_SECURE=true`: Coolify serves over HTTPS.
    - `ALLOW_REGISTRATION=true` to create your account; change it to `false` afterwards to close sign-ups.
    - `VAPID_SUBJECT=mailto:you@example.com` to turn on rest alerts with the phone locked (see below).
+   - `GROQ_API_KEY` (optional) to enable AI analysis (see AI analysis below).
    - `PUBLIC_URL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` to send verification and password-reset emails (see Email below).
 3. Assign your domain to the `app` service as `https://your-domain:3000` (3000 is the container port; the app is not published on a host port, only through Coolify's proxy). Postgres has no public port and its data lives in the `forge-db` volume. Turn on backups (see Backups below).
 4. On your phone, open the domain and choose **Install app / Add to home screen**.
 
-Server environment variables: `DATABASE_URL`, `PORT` (3000), `HOST`, `COOKIE_SECURE` (defaults to true when `APP_ENV=production`, as in the image), `ALLOW_REGISTRATION`, `WEB_DIR`, `RATE_LIMIT` (true; limits sign-in and sign-up to 10 per minute per IP), `TRUST_PROXY` (true in docker-compose.yml: behind Coolify's Traefik the client IP is the last `X-Forwarded-For` entry; false by default, when the header is ignored), `VAPID_SUBJECT` (`mailto:` or `https:` contact; enables Web Push), `VAPID_PRIVATE_KEY` (optional, base64url of the raw 32-byte P-256 scalar; by default the server generates a key on first start and keeps it in the database), `PUSH_ALLOW_INSECURE_ENDPOINTS` (test-only: accepts `http://` push endpoints; never set it in production).
+Server environment variables: `DATABASE_URL`, `PORT` (3000), `HOST`, `COOKIE_SECURE` (defaults to true when `APP_ENV=production`, as in the image), `ALLOW_REGISTRATION`, `WEB_DIR`, `RATE_LIMIT` (true; limits sign-in and sign-up to 10 per minute per IP), `TRUST_PROXY` (true in docker-compose.yml: behind Coolify's Traefik the client IP is the last `X-Forwarded-For` entry; false by default, when the header is ignored), `VAPID_SUBJECT` (`mailto:` or `https:` contact; enables Web Push), `VAPID_PRIVATE_KEY` (optional, base64url of the raw 32-byte P-256 scalar; by default the server generates a key on first start and keeps it in the database), `PUSH_ALLOW_INSECURE_ENDPOINTS` (test-only: accepts `http://` push endpoints; never set it in production), `GROQ_API_KEY`, `GROQ_MODEL`, `GROQ_BASE_URL`, `AI_DAILY_LIMIT` (AI analysis, see below).
 
 ### Rest alerts with the phone locked
 
@@ -61,6 +62,19 @@ With `VAPID_SUBJECT` set, the server sends a Web Push when a rest ends, so the a
 ### Email
 
 Set `SMTP_HOST` (plus `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` such as `FORGE <no-reply@your-domain>`) and `PUBLIC_URL` (for example `https://forge.example.com`, used in the links; the server refuses to start without it). Port 587 uses STARTTLS (default), port 465 implicit TLS. Any SMTP relay works (Resend, Brevo, Mailgun, your own). Email enables verification links (48 h) and "forgot password" (1 h links); without it the web app hides "forgot password". For development, `MAIL_LOG=true` writes each email, link included, to the server log instead of sending it. `SMTP_TLS=none` (plain SMTP) exists only for the contract tests.
+
+### AI analysis (Groq)
+
+Optional. With `GROQ_API_KEY` set, the app offers an AI summary of each finished strength session, a weekly report and an AI-built program draft. Variables:
+
+| Variable | Default | Notes |
+|---|---|---|
+| `GROQ_API_KEY` | empty | Empty = the feature is off (`503 ai_disabled`, the web app hides it). Never logged. |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` | Models without `json_schema` support fall back to `json_object` automatically. |
+| `GROQ_BASE_URL` | `https://api.groq.com/openai/v1` | OpenAI-compatible base URL. |
+| `AI_DAILY_LIMIT` | `20` | Generations per user in a rolling 24 h, all kinds together (`429 ai_quota` after that). Failed generations do not use it up, but the same number of failures in 24 h also blocks. |
+
+Generating happens only on request. It sends the athlete's profile (age, height, experience, goals, injury notes, preferred unit) and the training data of the session or week to Groq, never the email address or user id, and only after the user consents in the app (`POST /api/ai/consent`); consent can be withdrawn at any time. The server logs model, latency, token usage and status of each call, never the prompts or answers. Analyses are stored in `ai_analyses` (included in the account export, deleted with the account). The API is described in `packages/domain/src/api.ts`.
 
 ### Logs and health
 
@@ -98,6 +112,5 @@ It reads the new password (at least 10 characters) from stdin and closes every s
 
 - **Changing programs** (use a template, activate, restart, pause) needs a connection. Training and the calendar work offline.
 - If a strength session started offline was already open on another device, the server keeps that one and the offline changes to the new one are dropped (with a notice).
-- **End-of-rest alerts in the background** are best-effort. They use local notifications while the browser keeps the page alive; there is no push server. With the app on screen, vibration and sound work, and the screen stays on (Wake Lock).
-- The Android app's measurement photos and local backup are not part of the web version. Progress and recovery are still placeholders, as in the Android app.
-- There is no editor for creating custom programs; you can use the built-in templates.
+- **End-of-rest alerts in the background** are best-effort. With `VAPID_SUBJECT` set they arrive by Web Push; without it, they use local notifications while the browser keeps the page alive. With the app on screen, vibration and sound work, and the screen stays on (Wake Lock).
+- The Android app's measurement photos and local backup are not part of the web version.

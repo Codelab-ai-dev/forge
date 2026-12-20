@@ -18,6 +18,8 @@ import { useI18n, type I18n } from '../i18n/index.tsx';
 import { useSettings } from '../lib/settings.ts';
 import { cancelAlert, scheduleAlert, useNow, useWakeLock } from '../lib/timers.ts';
 import { useSessionActions, type BoundAction, type SessionAction } from '../offline/sessionActions.ts';
+import { useAiConfig } from '../api/aiQueries.ts';
+import { AiSessionPanel } from './ai/AiPanels.tsx';
 import { finishedStatus } from '../offline/liveReducer.ts';
 import { AppBar, AsyncView, ConfirmDialog, Dialog, EmptyState, Segmented, StatusPill } from '../ui/components.tsx';
 import { useToast } from '../ui/toast.tsx';
@@ -46,6 +48,7 @@ export function LiveSessionScreen() {
   const dispatch = useSessionActions();
   const query = useLive(sessionId);
   const live = query.data;
+  const aiEnabled = useAiConfig().data?.enabled === true;
   const open = live != null && live.session.endedAt == null;
   useWakeLock(open);
 
@@ -76,7 +79,8 @@ export function LiveSessionScreen() {
     const status = live ? finishedStatus(live) : 'partial';
     act({ type: 'finishStrength' });
     toast(status === 'completed' ? t('liveCompleted') : t('livePartial'));
-    navigate(-1);
+    // With AI on, stay on the finished session so its summary can be generated.
+    if (!aiEnabled) navigate(-1);
   };
 
   const discard = () => {
@@ -206,6 +210,11 @@ export function LiveSessionScreen() {
               <NotebookPen size={22} aria-hidden />
             </button>
           </section>
+        ) : null}
+        {live && !open && (live.session.status === 'completed' || live.session.status === 'partial') ? (
+          <div style={{ marginTop: 'var(--space-4)' }}>
+            <AiSessionPanel sessionId={live.session.id} />
+          </div>
         ) : null}
         {live && !open ? (
           <p className="center muted" style={{ marginTop: 'var(--space-4)' }}>

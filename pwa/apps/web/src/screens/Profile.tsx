@@ -1,6 +1,6 @@
 import type { AthleteDto, MeResponse } from '@forge/domain';
 import { useQueryClient } from '@tanstack/react-query';
-import { BellRing, BookOpen, ChevronRight, ChartGantt, Pencil, RefreshCw, RotateCcw, Smartphone, Volume2 } from 'lucide-react';
+import { BellRing, BookOpen, ChevronRight, ChartGantt, Pencil, Plug, RefreshCw, RotateCcw, Smartphone, Volume2 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { NetworkError, put } from '../api/http.ts';
@@ -72,6 +72,14 @@ export function ProfileScreen() {
           <Link className="list-item" to="/profile/library">
             <BookOpen size={22} aria-hidden className="muted" />
             <span className="grow">{t('libraryTitle')}</span>
+            <ChevronRight size={20} aria-hidden className="muted" />
+          </Link>
+          <Link className="list-item" to="/profile/connections">
+            <Plug size={22} aria-hidden className="muted" />
+            <span className="grow">
+              <span style={{ display: 'block' }}>{t('mcpTitle')}</span>
+              <span className="muted body-sm">{t('mcpHint')}</span>
+            </span>
             <ChevronRight size={20} aria-hidden className="muted" />
           </Link>
         </nav>

@@ -56,6 +56,13 @@ func (s *Server) routes() {
 	h("POST /api/ai/weekly/{weekStart}", s.postWeekly)
 	h("POST /api/ai/program", s.postAIProgram)
 
+	// Connections for other assistants: OAuth consent and personal keys (oauth.go, mcp.go)
+	h("GET /api/oauth/authorize", s.describeAuthorize)
+	h("POST /api/oauth/authorize", s.answerAuthorize)
+	h("GET /api/mcp/connections", s.listConnections)
+	h("POST /api/mcp/keys", s.createKey)
+	h("DELETE /api/mcp/connections/{id}", s.deleteConnection)
+
 	// Onboarding & athlete
 	h("POST /api/onboarding", s.onboarding)
 	h("PUT /api/athlete", s.updateAthlete)

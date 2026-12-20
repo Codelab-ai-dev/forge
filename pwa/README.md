@@ -78,6 +78,17 @@ AI programs are checked by the server before they are saved (`apps/server/api/ai
 
 Generating happens only on request. It sends the athlete's profile (age, height, experience, goals, injury notes, preferred unit) and the training data of the session or week to Groq, never the email address or user id, and only after the user consents in the app (`POST /api/ai/consent`); consent can be withdrawn at any time. The server logs model, latency, token usage and status of each call, never the prompts or answers. Analyses are stored in `ai_analyses` (included in the account export, deleted with the account). The API is described in `packages/domain/src/api.ts`.
 
+### Connecting other AI assistants (MCP)
+
+`/mcp` is an [MCP](https://modelcontextprotocol.io) server (Streamable HTTP, stateless) so assistants such as Claude, ChatGPT, Gemini or Muse can read the athlete's training data and propose programs (`apps/server/api/mcp.go`). Tools: profile, current program and schedule, programs, workout plan, training history, weekly and per-exercise progress, recovery check-ins, body weight, exercise library and built-in programs (read only), and `create_program_draft`, which saves a draft the athlete reviews at `/programs/:id/preview` and starts from the app. Read tools call the JSON API as the token's user, so they follow the same rules.
+
+Access is per user and revocable in **Profile → Connect other AI assistants** (`/profile/connections`):
+
+- **OAuth 2.1** (`apps/server/api/oauth.go`) for Claude, ChatGPT, Gemini CLI or Claude Code: protected resource metadata, server metadata, dynamic client registration, authorization code with PKCE S256, consent at `/oauth/authorize` in the app, rotating refresh tokens (60 days) and revocation. Scopes: `forge.read` and `forge.drafts`.
+- **Personal keys** for clients that only take a header (`Authorization: Bearer forge_pat_…`), at most 10 per user, shown once.
+
+Tokens are stored as SHA-256 hashes; MCP requests are limited to 120 per minute per user. Set `PUBLIC_URL` (for example `https://forgetr.site`) so metadata and preview links use the public origin; without it they come from the request.
+
 ### Logs and health
 
 The server logs one JSON line per request (method, route, status, `duration_ms`, bytes, `request_id`, `user_id`) plus errors with stack traces, to stdout, which Coolify shows under Logs. `LOG_LEVEL` is `debug|info|warn|error` (default `info`; health checks and static files log at debug). Every response has `X-Request-Id` (an incoming one is reused). Browser errors are reported to `POST /api/client-errors` and logged at warn level. `GET /api/health` pings the database and answers 503 when it is down; use it as the Coolify health check.

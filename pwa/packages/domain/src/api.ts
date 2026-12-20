@@ -934,6 +934,60 @@ export interface AthleteCoachDto {
 //      it and starts it with POST /api/programs/:id/start. Used by onboarding (after POST /api/onboarding
 //      with program null) and by the programs screen.
 
+// ── Connections for other assistants (MCP) ─────────────────────────────────
+//
+// /mcp is an MCP server (Streamable HTTP) for assistants such as Claude, ChatGPT or Gemini.
+// They authenticate with OAuth 2.1 (metadata at /.well-known/oauth-protected-resource/mcp and
+// /.well-known/oauth-authorization-server, dynamic registration at /oauth/register, PKCE S256,
+// tokens at /oauth/token, revocation at /oauth/revoke) or with a personal key as a bearer token.
+// Scopes: forge.read (profile, programs, schedule, history, progress, recovery, body weight, library)
+// and forge.drafts (create_program_draft: a draft the athlete reviews at /programs/:id/preview).
+//
+// GET  /api/oauth/authorize?<authorization request> → OAuthAuthorizeInfo (400 unknown_client | bad_redirect,
+//                                         shown to the user and never redirected)
+// POST /api/oauth/authorize OAuthAuthorizeAnswer → { redirectTo } (back to the assistant with a code or an error)
+// GET  /api/mcp/connections               → McpConnectionDto[] (OAuth connections and personal keys)
+// POST /api/mcp/keys { name }             → CreateMcpKeyResponse (201; the key is shown only once; 409 too_many_keys)
+// DELETE /api/mcp/connections/:id         → { ok: true }: disconnects and invalidates its tokens
+
+export type McpScope = 'forge.read' | 'forge.drafts';
+
+export interface OAuthAuthorizeInfo {
+  /** As the assistant registered itself: not verified. */
+  clientName: string;
+  /** scheme://host the user returns to. */
+  redirectHost: string;
+  scopes: McpScope[];
+  /** Set when the request is invalid for the assistant: go there instead of asking. */
+  errorRedirect?: string;
+}
+
+export interface OAuthAuthorizeAnswer {
+  clientId: string;
+  redirectUri: string;
+  responseType: string;
+  codeChallenge: string;
+  codeChallengeMethod: string;
+  scope: string;
+  state: string;
+  resource: string;
+  approve: boolean;
+}
+
+export interface McpConnectionDto {
+  id: string;
+  name: string;
+  kind: 'oauth' | 'key';
+  scopes: McpScope[];
+  createdAt: string;
+  lastUsedAt: string | null;
+}
+
+export interface CreateMcpKeyResponse {
+  connection: McpConnectionDto;
+  token: string;
+}
+
 export type AiLocale = 'es' | 'en';
 export type AiAnalysisKind = 'session' | 'week';
 

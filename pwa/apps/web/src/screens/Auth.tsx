@@ -1,12 +1,17 @@
 import type { AuthConfigDto, MeResponse } from '@forge/domain';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { ApiError, get, NetworkError, post } from '../api/http.ts';
 import { keys } from '../api/queries.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { queue } from '../offline/queue.ts';
 import { Spinner } from '../ui/components.tsx';
+
+/** Where to go after signing in: only the OAuth consent screen, so links cannot send users elsewhere. */
+export function safeNext(next: string | null): string | null {
+  return next != null && next.startsWith('/oauth/authorize?') && !next.includes('//') ? next : null;
+}
 
 /** Sign-in and account creation share one form. */
 export function AuthScreen({ mode }: { mode: 'login' | 'register' }) {
@@ -21,6 +26,7 @@ export function AuthScreen({ mode }: { mode: 'login' | 'register' }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const isLogin = mode === 'login';
+  const next = safeNext(useSearchParams()[0].get('next'));
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,7 +42,7 @@ export function AuthScreen({ mode }: { mode: 'login' | 'register' }) {
       }
       qc.setQueryData(keys.me, me);
       void queue.flush();
-      navigate(me.athlete ? '/home' : '/onboarding', { replace: true });
+      navigate(next ?? (me.athlete ? '/home' : '/onboarding'), { replace: true });
     } catch (err) {
       setBusy(false);
       if (err instanceof NetworkError) return setError(t('needsConnection'));
@@ -108,12 +114,12 @@ export function AuthScreen({ mode }: { mode: 'login' | 'register' }) {
       </form>
       {isLogin ? (
         allowRegistration ? (
-          <Link className="btn btn-text" to="/register" replace style={{ alignSelf: 'center' }}>
+          <Link className="btn btn-text" to={next ? `/register?next=${encodeURIComponent(next)}` : '/register'} replace style={{ alignSelf: 'center' }}>
             {t('authNoAccount')}
           </Link>
         ) : null
       ) : (
-        <Link className="btn btn-text" to="/login" replace style={{ alignSelf: 'center' }}>
+        <Link className="btn btn-text" to={next ? `/login?next=${encodeURIComponent(next)}` : '/login'} replace style={{ alignSelf: 'center' }}>
           {t('authHaveAccount')}
         </Link>
       )}

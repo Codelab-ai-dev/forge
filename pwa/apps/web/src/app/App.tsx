@@ -37,6 +37,7 @@ import { AiProgramScreen } from '../screens/ai/AiProgramScreen.tsx';
 import { RedoPlanScreen } from '../screens/RedoPlan.tsx';
 import { ProgramEditorScreen } from '../screens/programs/ProgramEditor.tsx';
 import { ProgramPreviewScreen } from '../screens/programs/ProgramPreview.tsx';
+import { ConnectionsScreen, OAuthConsentScreen } from '../screens/Connections.tsx';
 
 const queryClient = createQueryClient();
 const persister = createSyncStoragePersister({ storage: window.localStorage, key: 'forge.cache.v1' });
@@ -231,6 +232,7 @@ const router = createBrowserRouter([
       { path: '/reset-password', element: <ResetPasswordScreen /> },
       { path: '/verify-email', element: <VerifyEmailScreen /> },
       { path: '/join/:code', element: <JoinScreen /> },
+      { path: '/oauth/authorize', element: <OAuthConsentScreen /> },
       {
         element: <Gate need="user" />,
         children: [{ path: '/programs/:id/edit', element: <ProgramEditorScreen /> }],
@@ -269,6 +271,7 @@ const router = createBrowserRouter([
               { path: '/profile/programs', element: <ProgramsScreen /> },
               { path: '/profile/programs/:id', element: <ProgramDetailScreen /> },
               { path: '/profile/library', element: <LibraryScreen /> },
+              { path: '/profile/connections', element: <ConnectionsScreen /> },
               { path: '/profile/library/exercise/:id', element: <ExerciseDetailScreen /> },
               { path: '/profile/library/mobility/:id', element: <MobilityDetailScreen /> },
             ],

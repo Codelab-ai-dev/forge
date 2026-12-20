@@ -27,7 +27,7 @@ export interface ProfileFormValues {
   preferredUnit: WeightUnit;
 }
 
-type Errors = Partial<Record<'displayName' | 'birthYear' | 'heightCm' | 'weightKg', string>>;
+type Errors = Partial<Record<'displayName' | 'birthYear' | 'heightCm' | 'weightKg' | 'goals', string>>;
 
 const trimNumber = (v: number | null | undefined) => (v == null ? '' : String(v));
 const parseDecimal = (s: string) => {
@@ -48,7 +48,8 @@ export function profileDefaults(experienceNotes: string): ProfileFormValues {
     cardioBaseline: 'low',
     currentSport: '',
     injuryNotes: '',
-    goals: [...ATHLETE_GOAL_KEYS],
+    // Chosen by the athlete: preselecting them gave profiles goals nobody picked.
+    goals: [],
     preferredUnit: 'lb',
   };
 }
@@ -70,7 +71,7 @@ export function valuesFrom(a: AthleteProfileInput): ProfileFormValues {
   };
 }
 
-/** Same rules as the Android form. Returns field errors, empty when valid. */
+/** Same rules as the Android form, plus at least one goal. Returns field errors, empty when valid. */
 export function validateProfile(v: ProfileFormValues, i18n: I18n, withWeight: boolean): Errors {
   const errors: Errors = {};
   const year = new Date().getFullYear();
@@ -87,7 +88,13 @@ export function validateProfile(v: ProfileFormValues, i18n: I18n, withWeight: bo
     const w = parseDecimal(v.weightKg);
     if (w == null || w < 30 || w > 300) errors.weightKg = i18n.t('validationRange', { min: 30, max: 300 });
   }
+  if (!ATHLETE_GOAL_KEYS.some((g) => v.goals.includes(g))) errors.goals = i18n.t('redoGoalsRequired');
   return errors;
+}
+
+/** Whether a profile change affects what a suitable program looks like (goals or gym days). */
+export function planInputsChanged(a: Pick<AthleteProfileInput, 'goals' | 'gymDaysPerWeek'>, b: Pick<AthleteProfileInput, 'goals' | 'gymDaysPerWeek'>) {
+  return a.gymDaysPerWeek !== b.gymDaysPerWeek || [...a.goals].sort().join() !== [...b.goals].sort().join();
 }
 
 export function toProfileInput(v: ProfileFormValues): AthleteProfileInput {
@@ -274,7 +281,7 @@ export function ProfileForm({ form, showWeight }: { form: ReturnType<typeof useP
           onChange={(e) => set('injuryNotes', e.target.value)}
         />
       </Field>
-      <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+      <fieldset id="profile-goals" tabIndex={-1} aria-describedby={described('goals')} style={{ border: 0, padding: 0, margin: 0 }}>
         <legend className="label" style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-2)', marginBottom: 6 }}>
           {t('fieldGoals')}
         </legend>
@@ -294,6 +301,11 @@ export function ProfileForm({ form, showWeight }: { form: ReturnType<typeof useP
             );
           })}
         </div>
+        {errors.goals ? (
+          <span className="field-error" id="profile-goals-error" role="alert" style={{ display: 'block', marginTop: 'var(--space-2)' }}>
+            {errors.goals}
+          </span>
+        ) : null}
       </fieldset>
     </div>
   );

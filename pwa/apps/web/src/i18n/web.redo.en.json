@@ -1,0 +1,15 @@
+{
+  "redoTitle": "Redo my plan",
+  "redoHint": "Correct your goals and choose another program",
+  "redoProfileBody": "Review your details and goals. Your history is not deleted.",
+  "redoProgramTitle": "Your program",
+  "redoProgramBody": "If you choose another one, “{name}” is paused and your history is kept.",
+  "redoKeep": "Keep my current program",
+  "redoNoProgram": "Continue without a program",
+  "redoFinish": "Save",
+  "redoSaved": "Profile saved",
+  "redoGoalsRequired": "Choose at least one goal.",
+  "redoMismatchTitle": "Your program has not changed",
+  "redoMismatchBody": "Your profile is saved, but “{name}” does not follow your new goals or days. Do you want to choose another program?",
+  "redoNotNow": "Not now"
+}

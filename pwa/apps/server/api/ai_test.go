@@ -135,7 +135,7 @@ func TestProgramDocumentRejects(t *testing.T) {
 		"too long":           func(p *aiProgram) { p.DurationWeeks = 13 },
 		"no phases":          func(p *aiProgram) { p.Phases = nil },
 		"gap":                func(p *aiProgram) { p.Phases[1].StartWeek = 6 },
-		"short":              func(p *aiProgram) { p.Phases[1].EndWeek = 7 },
+		"short":              func(p *aiProgram) { p.Phases[1].EndWeek = 6 },
 		"overlap":            func(p *aiProgram) { p.Phases[1].StartWeek = 4 },
 		"unknown exercise":   func(p *aiProgram) { p.Templates[0].Exercises[0].ExerciseKey = "nope" },
 		"wrong strength day": func(p *aiProgram) { p.Templates = p.Templates[:1] },

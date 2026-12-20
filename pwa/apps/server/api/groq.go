@@ -75,10 +75,17 @@ type groqRequest struct {
 	SchemaName string
 	Schema     map[string]any
 	MaxTokens  int
+	// Reasoning is the effort of gpt-oss models: "low" (default), "medium" or "high".
+	Reasoning string
+	// Attempts is how many answers aiGenerate may ask for (default 2).
+	Attempts int
 }
 
 // errGroq is any failure to obtain an answer from Groq (transport, status, empty or truncated output).
 var errGroq = errors.New("groq unavailable")
+
+// errGroqTransport is a request that got no response at all.
+var errGroqTransport = fmt.Errorf("%w: no response", errGroq)
 
 type groqStatusError struct {
 	Status int
@@ -155,7 +162,9 @@ func (g *Groq) call(ctx context.Context, req groqRequest, jsonObject bool) (stri
 	}
 	body.Messages = []chatMessage{{"system", system}, {"user", user}}
 	if strings.HasPrefix(g.model, "openai/gpt-oss") {
-		body.ReasoningEffort = "low"
+		if body.ReasoningEffort = req.Reasoning; body.ReasoningEffort == "" {
+			body.ReasoningEffort = "low"
+		}
 	}
 	raw, err := json.Marshal(body)
 	if err != nil {
@@ -171,7 +180,9 @@ func (g *Groq) call(ctx context.Context, req groqRequest, jsonObject bool) (stri
 	resp, err := g.http.Do(httpReq)
 	if err != nil {
 		g.log.Warn("groq request failed", "model", g.model, "latency_ms", time.Since(start).Milliseconds(), "err", scrub(err, g.key))
-		return "", fmt.Errorf("%w: %s", errGroq, scrub(err, g.key))
+		// Do not reuse a connection that may be broken.
+		g.http.CloseIdleConnections()
+		return "", fmt.Errorf("%w: %s", errGroqTransport, scrub(err, g.key))
 	}
 	defer resp.Body.Close()
 	data, err := io.ReadAll(io.LimitReader(resp.Body, groqMaxResponse))
@@ -184,11 +195,18 @@ func (g *Groq) call(ctx context.Context, req groqRequest, jsonObject bool) (stri
 		var eb struct {
 			Error struct {
 				Message string `json:"message"`
+				// FailedGeneration is the answer Groq refused for not matching the schema.
+				FailedGeneration string `json:"failed_generation"`
 			} `json:"error"`
 		}
 		_ = json.Unmarshal(data, &eb)
 		g.log.Warn("groq error", "model", g.model, "latency_ms", latency, "status", resp.StatusCode,
 			"detail", cutText(strings.ReplaceAll(eb.Error.Message, g.key, "***"), 300))
+		// Usually only an empty field is missing, which decodes to its zero value: hand the
+		// answer over, since callers validate it anyway.
+		if f := eb.Error.FailedGeneration; resp.StatusCode == http.StatusBadRequest && json.Valid([]byte(jsonObjectText(f))) {
+			return f, nil
+		}
 		return "", &groqStatusError{Status: resp.StatusCode, Detail: eb.Error.Message}
 	}
 	var out chatResponse

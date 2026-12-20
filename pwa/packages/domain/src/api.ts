@@ -924,7 +924,10 @@ export interface AthleteCoachDto {
 //      Builds a program from the athlete's profile (goals, experience, gym days, cardio baseline,
 //      sport, injuries) and `notes`. The model picks exercises only from the caller's library; the
 //      server turns its answer into a ProgramDocument and validates it like PUT /api/programs/:id/document
-//      (an invalid answer counts as a failed attempt: one retry, then 502 ai_unavailable). The result is a
+//      (an invalid answer counts as a failed attempt: up to three in all, then 502 ai_unavailable). It is also
+//      reviewed for training quality (weekly sets per muscle, frequency, push/pull balance, progression,
+//      deloads, leg days apart and away from matches, session length): the model is asked to correct what
+//      is found, and the best answer is kept. The result is a
 //      'draft' program of the athlete (not started), with goals from the profile; the client may edit
 //      it and starts it with POST /api/programs/:id/start. Used by onboarding (after POST /api/onboarding
 //      with program null) and by the programs screen.

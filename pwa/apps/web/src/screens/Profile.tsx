@@ -1,22 +1,23 @@
 import type { AthleteDto, MeResponse } from '@forge/domain';
 import { useQueryClient } from '@tanstack/react-query';
-import { BellRing, BookOpen, ChevronRight, ChartGantt, Pencil, RefreshCw, Smartphone, Volume2 } from 'lucide-react';
+import { BellRing, BookOpen, ChevronRight, ChartGantt, Pencil, RefreshCw, RotateCcw, Smartphone, Volume2 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { NetworkError, put } from '../api/http.ts';
-import { keys, useMe } from '../api/queries.ts';
+import { keys, useActiveProgram, useMe } from '../api/queries.ts';
 import { useI18n, type Locale, type MessageKey } from '../i18n/index.tsx';
 import { label } from '../i18n/labels.ts';
 import { isIOS, usePush, type PushUiState } from '../lib/push.ts';
 import { notificationsSupported, previewCue, requestNotifications, VIBRATION_PATTERNS } from '../lib/timers.ts';
 import { settings, useSettings } from '../lib/settings.ts';
-import { AppBar, MetricTile, SectionCard, Segmented, Spinner } from '../ui/components.tsx';
+import { AppBar, Dialog, MetricTile, SectionCard, Segmented, Spinner } from '../ui/components.tsx';
 import { useToast } from '../ui/toast.tsx';
+import type { RedoPlanState } from './RedoPlan.tsx';
 import '../styles/alerts.css';
 import { AccountSection } from './account/AccountSection.tsx';
 import { CoachSection } from './coach/CoachSection.tsx';
 import { AiConsentSetting } from './ai/AiConsentSetting.tsx';
-import { ProfileForm, toProfileInput, useProfileForm, valuesFrom } from './ProfileForm.tsx';
+import { planInputsChanged, ProfileForm, toProfileInput, useProfileForm, valuesFrom } from './ProfileForm.tsx';
 
 export function ProfileScreen() {
   const i18n = useI18n();
@@ -55,6 +56,14 @@ export function ProfileScreen() {
           </p>
         </SectionCard>
         <nav className="list-card" aria-label={t('navProfile')}>
+          <Link className="list-item" to="/profile/redo">
+            <RotateCcw size={22} aria-hidden className="muted" />
+            <span className="grow">
+              <span style={{ display: 'block' }}>{t('redoTitle')}</span>
+              <span className="muted body-sm">{t('redoHint')}</span>
+            </span>
+            <ChevronRight size={20} aria-hidden className="muted" />
+          </Link>
           <Link className="list-item" to="/profile/programs">
             <ChartGantt size={22} aria-hidden className="muted" />
             <span className="grow">{t('programsTitle')}</span>
@@ -282,6 +291,9 @@ function EditProfileForm({ athlete }: { athlete: AthleteDto }) {
   const toast = useToast();
   const form = useProfileForm(valuesFrom(athlete), false);
   const [saving, setSaving] = useState(false);
+  const activeProgram = useActiveProgram().data?.program;
+  /** Saved a change the active program does not follow: offer to redo the plan. */
+  const [mismatch, setMismatch] = useState(false);
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.check()) return;
@@ -289,13 +301,17 @@ function EditProfileForm({ athlete }: { athlete: AthleteDto }) {
     try {
       const updated = await put<AthleteDto>('/api/athlete', toProfileInput(form.values));
       qc.setQueryData<MeResponse | null>(keys.me, (me) => (me ? { ...me, athlete: updated } : me));
-      navigate(-1);
+      if (activeProgram && planInputsChanged(athlete, updated)) {
+        setSaving(false);
+        setMismatch(true);
+      } else navigate(-1);
     } catch (err) {
       setSaving(false);
       toast(err instanceof NetworkError ? t('needsConnection') : t('saveFailed', { error: err instanceof Error ? err.message : String(err) }));
     }
   };
   return (
+    <>
     <form onSubmit={(e) => void save(e)} noValidate>
       <AppBar
         title={t('profileEdit')}
@@ -314,5 +330,23 @@ function EditProfileForm({ athlete }: { athlete: AthleteDto }) {
         </button>
       </main>
     </form>
+    <Dialog
+      open={mismatch}
+      onClose={() => navigate(-1)}
+      title={t('redoMismatchTitle')}
+      actions={
+        <>
+          <button type="button" className="btn btn-text" onClick={() => navigate(-1)}>
+            {t('redoNotNow')}
+          </button>
+          <button type="button" className="btn btn-filled" onClick={() => navigate('/profile/redo', { replace: true, state: { step: 'program' } satisfies RedoPlanState })}>
+            {t('redoTitle')}
+          </button>
+        </>
+      }
+    >
+      <p>{t('redoMismatchBody', { name: activeProgram?.name ?? '' })}</p>
+    </Dialog>
+    </>
   );
 }

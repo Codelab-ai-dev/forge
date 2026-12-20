@@ -74,6 +74,8 @@ Optional. With `GROQ_API_KEY` set, the app offers an AI summary of each finished
 | `GROQ_BASE_URL` | `https://api.groq.com/openai/v1` | OpenAI-compatible base URL. |
 | `AI_DAILY_LIMIT` | `20` | Generations per user in a rolling 24 h, all kinds together (`429 ai_quota` after that). Failed generations do not use it up, but the same number of failures in 24 h also blocks. |
 
+AI programs are checked by the server before they are saved (`apps/server/api/ai_quality.go`): weekly sets per muscle, frequency, push/pull balance, progression, deloads, leg days and session length. The model gets up to three attempts to correct what is found.
+
 Generating happens only on request. It sends the athlete's profile (age, height, experience, goals, injury notes, preferred unit) and the training data of the session or week to Groq, never the email address or user id, and only after the user consents in the app (`POST /api/ai/consent`); consent can be withdrawn at any time. The server logs model, latency, token usage and status of each call, never the prompts or answers. Analyses are stored in `ai_analyses` (included in the account export, deleted with the account). The API is described in `packages/domain/src/api.ts`.
 
 ### Logs and health
@@ -99,6 +101,7 @@ It reads the new password (at least 10 characters) from stdin and closes every s
 
 - **Progress** (`/progress`): weekly volume and plan adherence, per-exercise charts (e1RM with Epley for 1–12 reps, top weight, volume) and personal records, the history of finished sessions with their detail, and body weight. Loads are shown in the athlete's unit; records are computed from the recorded sets.
 - **Recovery** (`/recovery`): a daily check-in (sleep, energy, fatigue, soreness, stress, joint discomfort). The server rates it normal / caution / priority recovery with fixed rules (see `RecoveryReason` in `packages/domain/src/api.ts`). It is a training guide, not medical advice. Inicio shows today's status.
+- **Redo my plan** (`/profile/redo`): the onboarding questions again with the current profile, then another program, an AI one or the same. The previous program is paused and history is kept. Saving new goals or gym days in the profile offers it, since the active program does not follow them.
 - **How to do it**: each exercise in the session plan and the live session opens its instructions (cached for offline use) and a YouTube search with example videos.
 - **Live session**: a load suggestion from the previous session (never applied automatically; `packages/domain/src/progression.ts`), optional RIR per set, notes per set and per session, and swapping an exercise for a seeded alternative or any library exercise until one of its sets is logged. All of these work offline through the queue.
 

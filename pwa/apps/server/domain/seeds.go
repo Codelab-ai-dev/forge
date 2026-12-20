@@ -90,8 +90,10 @@ type ExerciseSeed struct {
 	LoadType                string   `json:"loadType"`
 	IsUnilateral            bool     `json:"isUnilateral"`
 	AllowsOneRepMaxEstimate bool     `json:"allowsOneRepMaxEstimate"`
-	Instructions            string   `json:"instructions"`
-	Alternatives            []string `json:"alternatives"`
+	// Impact is the landing stress of plyometric exercises: low, moderate or high.
+	Impact       string   `json:"impact"`
+	Instructions string   `json:"instructions"`
+	Alternatives []string `json:"alternatives"`
 }
 
 type MobilitySeed struct {

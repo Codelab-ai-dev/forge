@@ -34,6 +34,7 @@ import { CoachHomeScreen } from '../screens/coach/CoachHome.tsx';
 import { CoachProgramsScreen } from '../screens/coach/CoachPrograms.tsx';
 import { JoinScreen } from '../screens/coach/Join.tsx';
 import { AiProgramScreen } from '../screens/ai/AiProgramScreen.tsx';
+import { RedoPlanScreen } from '../screens/RedoPlan.tsx';
 import { ProgramEditorScreen } from '../screens/programs/ProgramEditor.tsx';
 
 const queryClient = createQueryClient();
@@ -247,6 +248,7 @@ const router = createBrowserRouter([
           // Full-screen timers: no bottom navigation, the timer bar takes its place.
           { path: '/today', element: <TodayRedirect /> },
           { path: '/onboarding/ai', element: <AiProgramScreen /> },
+          { path: '/profile/redo', element: <RedoPlanScreen /> },
           { path: '/train/live/:sessionId', element: <LiveSessionScreen /> },
           { path: '/train/session/:id/cardio/:block', element: <CardioTimerScreen /> },
           {

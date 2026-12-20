@@ -99,6 +99,7 @@ It reads the new password (at least 10 characters) from stdin and closes every s
 
 - **Progress** (`/progress`): weekly volume and plan adherence, per-exercise charts (e1RM with Epley for 1–12 reps, top weight, volume) and personal records, the history of finished sessions with their detail, and body weight. Loads are shown in the athlete's unit; records are computed from the recorded sets.
 - **Recovery** (`/recovery`): a daily check-in (sleep, energy, fatigue, soreness, stress, joint discomfort). The server rates it normal / caution / priority recovery with fixed rules (see `RecoveryReason` in `packages/domain/src/api.ts`). It is a training guide, not medical advice. Inicio shows today's status.
+- **How to do it**: each exercise in the session plan and the live session opens its instructions (cached for offline use) and a YouTube search with example videos.
 - **Live session**: a load suggestion from the previous session (never applied automatically; `packages/domain/src/progression.ts`), optional RIR per set, notes per set and per session, and swapping an exercise for a seeded alternative or any library exercise until one of its sets is logged. All of these work offline through the queue.
 
 ## How it works offline

@@ -25,6 +25,7 @@ import { AppBar, AsyncView, ConfirmDialog, Dialog, EmptyState, Segmented, Status
 import { useToast } from '../ui/toast.tsx';
 import { SESSION_NOTE_MAX, SET_NOTE_MAX } from '../offline/liveReducer.ts';
 import '../styles/live.css';
+import { ExerciseGuide } from './live/ExerciseGuide.tsx';
 import { LiveDock, type SetValues } from './live/LiveDock.tsx';
 import { completedSets, currentExercise, dockExercise, dockMode, isDone, measureOf, nextAfter, nextPlanned, range, restOf, usesWeight } from './live/logic.ts';
 import { v7 as uuidv7 } from 'uuid';
@@ -386,20 +387,21 @@ function ExerciseCard({
       </button>
       {expanded ? (
         <div className="exercise-body" id={bodyId}>
-          {editable ? (
-            <div className="exercise-tools">
+          <div className="exercise-tools">
+            <ExerciseGuide exerciseId={r.exerciseId} name={r.nameSnapshot} />
+            {editable ? (
               <button type="button" className="chip" disabled={done.length > 0} aria-describedby={done.length > 0 ? `${bodyId}-locked` : undefined} onClick={onSwap}>
                 <Repeat size={18} aria-hidden />
                 {t('subMenu')}
               </button>
-              {r.substitutedExerciseId && done.length === 0 ? (
-                <button type="button" className="chip" onClick={onRestore}>
-                  <Undo2 size={18} aria-hidden />
-                  {originalName ? t('subRestore', { name: originalName }) : t('subRestoreUnknown')}
-                </button>
-              ) : null}
-            </div>
-          ) : null}
+            ) : null}
+            {editable && r.substitutedExerciseId && done.length === 0 ? (
+              <button type="button" className="chip" onClick={onRestore}>
+                <Undo2 size={18} aria-hidden />
+                {originalName ? t('subRestore', { name: originalName }) : t('subRestoreUnknown')}
+              </button>
+            ) : null}
+          </div>
           {editable && done.length > 0 ? (
             <p id={`${bodyId}-locked`} className="body-sm muted">
               {t('subLocked')}

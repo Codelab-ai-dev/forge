@@ -1,0 +1,8 @@
+{
+  "guideOpen": "How to do it",
+  "guideOpenFor": "How to do it: {name}",
+  "guideVideos": "Watch videos on YouTube",
+  "guideVideosHint": "Opens a YouTube search. Needs a connection.",
+  "guideLoading": "Loading instructions…",
+  "guideNone": "No instructions available for this exercise."
+}

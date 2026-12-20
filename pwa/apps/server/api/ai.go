@@ -164,23 +164,31 @@ func unavailable() *ForgeError {
 }
 
 // aiGenerate asks the model and parses the answer. An answer that does not parse
-// is retried once with the problem spelled out, and so is a Groq 400 (failed constrained
-// decoding) or 5xx; other Groq failures are not retried.
+// is retried with the problem spelled out (once, or up to req.Attempts in all), and so is a Groq 400 (failed constrained
+// decoding), a 5xx or a dropped connection; other Groq failures are not retried.
 func aiGenerate[T any](ctx context.Context, g *Groq, req groqRequest, parse func(raw string) (T, error)) (T, error) {
 	var zero T
 	user := req.User
 	var problem error
-	for attempt := 0; attempt < 2; attempt++ {
+	var previous string
+	for attempt := 0; attempt < max(2, req.Attempts); attempt++ {
 		req.User = user
 		if problem != nil {
 			req.User += "\n\nYour previous answer was rejected: " + problem.Error() + "\nAnswer again with a corrected JSON object."
+			if previous != "" {
+				req.User += " Keep what was right. Your previous answer:\n" + previous
+			}
 		}
 		raw, err := g.JSON(ctx, req)
 		var se *groqStatusError
 		if errors.As(err, &se) && (se.Status == http.StatusBadRequest || se.Status >= 500) {
 			// Groq answers 400 when constrained decoding fails (json_validate_failed) and 5xx
-			// on transient errors: both are worth the one retry.
-			problem = errors.New("the output did not match the required JSON schema")
+			// on transient errors: both are worth a retry.
+			problem = errors.New("the output did not match the required JSON schema; write every field of every object, also the empty ones")
+			continue
+		}
+		if errors.Is(err, errGroqTransport) && ctx.Err() == nil {
+			// A dropped connection: ask again, keeping the pending correction.
 			continue
 		}
 		if err != nil {
@@ -190,7 +198,7 @@ func aiGenerate[T any](ctx context.Context, g *Groq, req groqRequest, parse func
 		if err == nil {
 			return v, nil
 		}
-		problem = err
+		problem, previous = err, cutText(raw, 20000)
 	}
 	return zero, unavailable()
 }

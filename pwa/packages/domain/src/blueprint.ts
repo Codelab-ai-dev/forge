@@ -74,6 +74,8 @@ export interface ExerciseSeed {
   loadType: LoadType;
   isUnilateral?: boolean;
   allowsOneRepMaxEstimate?: boolean;
+  /** Landing stress of plyometric exercises. */
+  impact?: 'low' | 'moderate' | 'high';
   instructions: string;
   alternatives?: string[];
 }

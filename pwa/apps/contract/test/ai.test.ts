@@ -305,7 +305,7 @@ describe('quota and failures', () => {
     const r = await c.post('/api/ai/program', { locale: 'es', notes: 'FAKE_FAIL' } satisfies AiProgramRequest);
     expect(r.status).toBe(502);
     expect(r.body).toMatchObject({ error: 'ai_unavailable' });
-    expect(callsSince(from)).toHaveLength(2); // a provider 5xx is retried once
+    expect(callsSince(from)).toHaveLength(3); // programs get up to three attempts
     expect((await c.get<ProgramDto[]>('/api/programs')).body).toHaveLength(before);
     expect((await config(c)).remaining).toBe(DAILY_LIMIT);
 
@@ -337,13 +337,13 @@ describe('quota and failures', () => {
     expect((await config(c)).remaining).toBe(DAILY_LIMIT);
   });
 
-  test('invalid output is retried once, then 502 without storing or counting', async () => {
+  test('invalid output is retried, then 502 without storing or counting', async () => {
     await consent(c);
     const from = groqCalls().length;
     const r = await c.post('/api/ai/program', { locale: 'es', notes: 'FAKE_INVALID' });
     expect(r.status).toBe(502);
     expect(r.body).toMatchObject({ error: 'ai_unavailable' });
-    expect(callsSince(from)).toHaveLength(2);
+    expect(callsSince(from)).toHaveLength(3);
     expect((await config(c)).remaining).toBe(DAILY_LIMIT);
     const [{ n }] = await sql<{ n: string }[]>`select count(*) n from training_programs where athlete_id = ${await athleteIdOf(c)} and status = 'draft'`;
     expect(Number(n)).toBe(0);
@@ -355,8 +355,10 @@ describe('quota and failures', () => {
     const r = await c.post<ProgramDto>('/api/ai/program', { locale: 'es', notes: 'FAKE_FLAKY' });
     expect(r.status).toBe(201);
     const calls = callsSince(from);
-    expect(calls).toHaveLength(2);
     expect(calls[1].body.messages[1].content).toContain('previous answer was rejected');
+    // The fake's program is valid but thin: a correction is asked for, and the program is kept anyway.
+    expect(calls).toHaveLength(3);
+    expect(calls[2].body.messages[1].content).toContain('a coach would correct');
     expect((await config(c)).remaining).toBe(DAILY_LIMIT - 1);
   });
 });

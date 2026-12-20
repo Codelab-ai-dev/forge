@@ -169,3 +169,36 @@ func TestGroqDisabledWithoutKey(t *testing.T) {
 		t.Error("client built without a key")
 	}
 }
+
+// Groq refuses answers with a missing field, but returns them: they are used when they parse.
+func TestGroqFailedGenerationIsHandedOver(t *testing.T) {
+	answer := `{"headline":"h","summary":"s","recommendations":["r"]}`
+	var calls atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls.Add(1)
+		w.WriteHeader(http.StatusBadRequest)
+		_ = json.NewEncoder(w).Encode(map[string]any{"error": map[string]any{
+			"message": "Generated JSON does not match the expected schema", "code": "json_validate_failed", "failed_generation": answer}})
+	}))
+	defer srv.Close()
+	g := NewGroq(GroqConfig{APIKey: "k", BaseURL: srv.URL})
+	rep, err := aiGenerate(context.Background(), g, testReq, parseReport)
+	if err != nil || rep.Headline != "h" || calls.Load() != 1 {
+		t.Errorf("rep=%+v err=%v calls=%d", rep, err, calls.Load())
+	}
+}
+
+func TestAIGenerateRetriesDroppedConnection(t *testing.T) {
+	var calls atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if calls.Add(1) == 1 {
+			panic(http.ErrAbortHandler)
+		}
+		_, _ = w.Write([]byte(chatOK(`{"headline":"h","summary":"s","recommendations":["r"]}`)))
+	}))
+	defer srv.Close()
+	g := NewGroq(GroqConfig{APIKey: "k", BaseURL: srv.URL})
+	if rep, err := aiGenerate(context.Background(), g, testReq, parseReport); err != nil || rep.Headline != "h" {
+		t.Errorf("rep=%+v err=%v calls=%d", rep, err, calls.Load())
+	}
+}

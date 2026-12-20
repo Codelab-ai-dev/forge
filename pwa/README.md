@@ -74,6 +74,8 @@ Optional. With `GROQ_API_KEY` set, the app offers an AI summary of each finished
 | `GROQ_BASE_URL` | `https://api.groq.com/openai/v1` | OpenAI-compatible base URL. |
 | `AI_DAILY_LIMIT` | `20` | Generations per user in a rolling 24 h, all kinds together (`429 ai_quota` after that). Failed generations do not use it up, but the same number of failures in 24 h also blocks. |
 
+AI programs are checked by the server before they are saved (`apps/server/api/ai_quality.go`): weekly sets per muscle, frequency, push/pull balance, progression, deloads, leg days and session length. The model gets up to three attempts to correct what is found.
+
 Generating happens only on request. It sends the athlete's profile (age, height, experience, goals, injury notes, preferred unit) and the training data of the session or week to Groq, never the email address or user id, and only after the user consents in the app (`POST /api/ai/consent`); consent can be withdrawn at any time. The server logs model, latency, token usage and status of each call, never the prompts or answers. Analyses are stored in `ai_analyses` (included in the account export, deleted with the account). The API is described in `packages/domain/src/api.ts`.
 
 ### Logs and health

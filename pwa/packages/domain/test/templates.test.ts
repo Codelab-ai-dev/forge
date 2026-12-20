@@ -62,3 +62,11 @@ describe.each([
     }
   });
 });
+
+test('plyometric exercises have an impact level and every alternative exists', () => {
+  const plyo = exerciseSeeds.filter((e) => e.category === 'plyometric');
+  expect(plyo.length).toBeGreaterThanOrEqual(18);
+  expect(plyo.every((e) => e.impact != null)).toBe(true);
+  expect(exerciseKeys.size).toBe(exerciseSeeds.length);
+  for (const e of exerciseSeeds) for (const a of e.alternatives ?? []) expect(exerciseKeys.has(a)).toBe(true);
+});

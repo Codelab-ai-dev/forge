@@ -362,6 +362,8 @@ var exportTables = []tableSpec{
 		refs: []ref{{"exercise_id", "exercises", true}, {"workout_set_id", "workout_sets", false}}},
 	{name: "progression_recommendations", where: `athlete_id in ` + subA, hasID: true, athleteCol: true,
 		refs: []ref{{"exercise_id", "exercises", true}, {"based_on_session_id", "workout_sessions", false}}},
+	// ref_key of a 'session' analysis is a session id: it is only meaningful with the sessions of the same export.
+	{name: "ai_analyses", where: `athlete_id in ` + subA, hasID: true, athleteCol: true},
 }
 
 func (s *Server) exportAccount(r *request) (any, error) {

@@ -10,10 +10,11 @@ import {
   type OnboardingRequest,
 } from '@forge/domain';
 import { useQueryClient } from '@tanstack/react-query';
-import { CalendarDays, Flag, Trophy } from 'lucide-react';
+import { CalendarDays, Flag, Sparkles, Trophy } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { ApiError, NetworkError, post } from '../api/http.ts';
+import { useAiConfig } from '../api/aiQueries.ts';
 import { useBlueprints } from '../api/programQueries.ts';
 import { keys } from '../api/queries.ts';
 import { useI18n } from '../i18n/index.tsx';
@@ -37,7 +38,9 @@ export function OnboardingScreen() {
   const program = list.find((b) => b.key === blueprintKey) ?? list[0];
   const form = useProfileForm(profileDefaults(t('defaultExperienceNotes')), true);
   const [step, setStep] = useState(0);
+  const aiEnabled = useAiConfig().data?.enabled === true;
   const [withProgram, setWithProgram] = useState(true);
+  const [useAi, setUseAi] = useState(false);
   const [start, setStart] = useState(() => nextMonday(today()));
   const [saving, setSaving] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -60,13 +63,14 @@ export function OnboardingScreen() {
       profile: toProfileInput(form.values),
       initialWeightKg: weightOf(form.values),
       today: today(),
-      program: withProgram && program ? { blueprintKey: program.key, start } : null,
+      program: withProgram && !useAi && program ? { blueprintKey: program.key, start } : null,
     };
     try {
       const me = await post<MeResponse>('/api/onboarding', body);
       qc.setQueryData<MeResponse | null>(keys.me, me);
       await qc.invalidateQueries();
-      navigate('/home', { replace: true });
+      // The AI builds the program after the athlete exists (it needs the profile).
+      navigate(useAi && aiEnabled ? '/onboarding/ai' : '/home', { replace: true });
     } catch (e) {
       setSaving(false);
       if (e instanceof ApiError && e.code === 'athlete_exists') {
@@ -124,10 +128,11 @@ export function OnboardingScreen() {
                   <input
                     type="radio"
                     name="program"
-                    checked={withProgram && program?.key === b.key}
+                    checked={withProgram && !useAi && program?.key === b.key}
                     onChange={() => {
                       setBlueprintKey(b.key);
                       setWithProgram(true);
+                      setUseAi(false);
                     }}
                   />
                   <span>
@@ -138,8 +143,28 @@ export function OnboardingScreen() {
                   </span>
                 </label>
               ))}
+              {aiEnabled ? (
+                <label className="radio-card">
+                  <input
+                    type="radio"
+                    name="program"
+                    checked={withProgram && useAi}
+                    onChange={() => {
+                      setWithProgram(true);
+                      setUseAi(true);
+                    }}
+                  />
+                  <span>
+                    <span className="title-md" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+                      <Sparkles size={18} aria-hidden />
+                      {t('aiProgramOption')}
+                    </span>
+                    <span className="muted body-sm">{t('aiProgramOptionHint')}</span>
+                  </span>
+                </label>
+              ) : null}
               <label className="radio-card">
-                <input type="radio" name="program" checked={!withProgram} onChange={() => setWithProgram(false)} />
+                <input type="radio" name="program" checked={!withProgram} onChange={() => { setWithProgram(false); setUseAi(false); }} />
                 <span>
                   <span className="title-md" style={{ display: 'block' }}>
                     {t('onboardingNoProgram')}
@@ -148,7 +173,7 @@ export function OnboardingScreen() {
                 </span>
               </label>
             </fieldset>
-            {withProgram && program ? (
+            {withProgram && !useAi && program ? (
               <>
                 <p className="body-sm">{program.description}</p>
                 <div className="field">

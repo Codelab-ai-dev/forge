@@ -45,6 +45,16 @@ func (s *Server) routes() {
 	h("POST /api/coach/programs", s.createCoachProgram)
 	h("POST /api/coach/athletes/{athleteId}/assign", s.assignProgram)
 
+	// AI analysis (ai.go, ai_program.go)
+	h("GET /api/ai/config", s.aiConfigRoute)
+	h("POST /api/ai/consent", s.aiConsentRoute)
+	h("GET /api/ai/sessions/{sessionId}/summary", s.getSessionSummary)
+	h("POST /api/ai/sessions/{sessionId}/summary", s.postSessionSummary)
+	h("GET /api/ai/weekly", s.listWeekly)
+	h("GET /api/ai/weekly/{weekStart}", s.getWeekly)
+	h("POST /api/ai/weekly/{weekStart}", s.postWeekly)
+	h("POST /api/ai/program", s.postAIProgram)
+
 	// Onboarding & athlete
 	h("POST /api/onboarding", s.onboarding)
 	h("PUT /api/athlete", s.updateAthlete)

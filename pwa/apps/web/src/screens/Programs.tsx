@@ -9,10 +9,12 @@ import {
   type WeekRule,
 } from '@forge/domain';
 import { useQueryClient } from '@tanstack/react-query';
-import { Archive, ChartGantt, ChevronRight, Copy, Pause, Pencil, Play, Plus, RotateCcw, SearchX } from 'lucide-react';
+import { Archive, ChartGantt, ChevronRight, Copy, Pause, Pencil, Play, Plus, RotateCcw, SearchX, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { NetworkError, post } from '../api/http.ts';
+import { useAiConfig } from '../api/aiQueries.ts';
+import { AiProgramForm } from './ai/AiProgramForm.tsx';
 import { useArchiveProgram, useBlueprints, useCreateDraft, useDuplicateProgram } from '../api/programQueries.ts';
 import { usePrograms, useProgram } from '../api/queries.ts';
 import '../styles/programs.css';
@@ -244,6 +246,30 @@ function TemplatesSheet({ onClose, onUse }: { onClose: () => void; onUse: (key: 
   );
 }
 
+/** Creates a draft with the AI from the profile and opens it in the editor. */
+function AiProgramSheet({ onClose }: { onClose: () => void }) {
+  const { t } = useI18n();
+  const navigate = useNavigate();
+  return (
+    <Dialog
+      open
+      sheet
+      onClose={onClose}
+      title={t('aiProgramTitle')}
+      actions={
+        <button type="button" className="btn btn-text" onClick={onClose}>
+          {t('actionClose')}
+        </button>
+      }
+    >
+      <div className="stack-lg">
+        <p className="muted body-sm">{t('aiProgramNewBody')}</p>
+        <AiProgramForm submitLabel={t('aiProgramOpenEditor')} onCreated={(program) => navigate(`/programs/${program.id}/edit`)} />
+      </div>
+    </Dialog>
+  );
+}
+
 function DuplicateSheet({ program, onClose }: { program: ProgramDto; onClose: () => void }) {
   const { t } = useI18n();
   const toast = useToast();
@@ -306,6 +332,8 @@ export function ProgramsScreen() {
   const [duplicating, setDuplicating] = useState<ProgramDto | null>(null);
   const [archiving, setArchiving] = useState<ProgramDto | null>(null);
   const [creating, setCreating] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
+  const aiEnabled = useAiConfig().data?.enabled === true;
   const [showArchived, setShowArchived] = useState(false);
   const action = useProgramAction();
 
@@ -314,11 +342,17 @@ export function ProgramsScreen() {
     <>
       <AppBar title={t('programsTitle')} back="/profile" />
       <main className="page">
-        <div>
+        <div className="row-wrap">
           <button type="button" className="btn btn-filled" style={{ minHeight: 'var(--touch)' }} onClick={() => setCreating(true)}>
             <Plus size={20} aria-hidden />
             {t('programsNew')}
           </button>
+          {aiEnabled ? (
+            <button type="button" className="btn btn-tonal" style={{ minHeight: 'var(--touch)' }} onClick={() => setAiOpen(true)}>
+              <Sparkles size={20} aria-hidden />
+              {t('aiProgramNew')}
+            </button>
+          ) : null}
         </div>
         <AsyncView query={programs}>
           {(list) => {
@@ -355,6 +389,7 @@ export function ProgramsScreen() {
           }}
         />
       ) : null}
+      {aiOpen ? <AiProgramSheet onClose={() => setAiOpen(false)} /> : null}
       {duplicating ? <DuplicateSheet program={duplicating} onClose={() => setDuplicating(null)} /> : null}
       <StartSheet
         open={chosen != null}

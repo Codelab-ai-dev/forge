@@ -225,3 +225,17 @@ export async function linkCoach(coach: Client, athlete: Client): Promise<void> {
   const athleteId = await athleteIdOf(athlete);
   await sql`insert into coach_links (id, coach_user_id, athlete_id) values (${newId()}, ${u!.id}, ${athleteId})`;
 }
+
+export interface GroqCall {
+  auth: string;
+  body: {
+    model: string;
+    messages: { role: string; content: string }[];
+    response_format: { type: string; json_schema?: { name: string; strict: boolean; schema: any } };
+  } & Record<string, unknown>;
+}
+
+/** Requests received by the fake Groq server, oldest first. */
+export function groqCalls(): GroqCall[] {
+  return readFileSync(inject('groqFile'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as GroqCall);
+}

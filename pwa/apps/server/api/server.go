@@ -61,6 +61,10 @@ type Config struct {
 	Mailer Mailer
 	// PublicURL is the origin used in email links (no trailing slash).
 	PublicURL string
+	// Groq enables the AI analysis endpoints; nil disables them (503 ai_disabled).
+	Groq *Groq
+	// AIDailyLimit is the number of AI generations per user in a rolling 24 h (default 20).
+	AIDailyLimit int
 }
 
 type Server struct {
@@ -71,6 +75,9 @@ type Server struct {
 	auth *limiter
 	// clientErrs limits POST /api/client-errors per IP.
 	clientErrs *limiter
+	// aiInflight counts AI generations running per user, so concurrent requests cannot exceed the quota.
+	aiMu       sync.Mutex
+	aiInflight map[string]int
 }
 
 const cookieName = "forge_session"
@@ -143,7 +150,7 @@ func New(db DB, cfg Config) *Server {
 	if cfg.Log == nil {
 		cfg.Log = slog.New(slog.DiscardHandler)
 	}
-	s := &Server{db: db, cfg: cfg, log: cfg.Log, mux: http.NewServeMux(), auth: newLimiter(10, time.Minute), clientErrs: newLimiter(30, time.Minute)}
+	s := &Server{db: db, cfg: cfg, log: cfg.Log, mux: http.NewServeMux(), auth: newLimiter(10, time.Minute), clientErrs: newLimiter(30, time.Minute), aiInflight: map[string]int{}}
 	s.routes()
 	return s
 }

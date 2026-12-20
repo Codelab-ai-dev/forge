@@ -36,6 +36,10 @@ Configúralas en **Environment Variables**:
 | `SMTP_PORT` | `587` | Usa `465` si tu proveedor usa TLS implícito. |
 | `SMTP_USER` / `SMTP_PASSWORD` | credenciales SMTP | Marca la contraseña como *secret*. |
 | `SMTP_FROM` | `FORGE <no-reply@tudominio.com>` | El dominio del remitente debe estar verificado en tu proveedor (SPF/DKIM). |
+| `GROQ_API_KEY` | clave de [console.groq.com](https://console.groq.com) | Opcional. Vacío = sin análisis con IA (la app lo oculta). Márcala como *secret*. |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` | Opcional; es el valor por defecto. |
+| `GROQ_BASE_URL` | `https://api.groq.com/openai/v1` | Opcional; es el valor por defecto. |
+| `AI_DAILY_LIMIT` | `20` | Opcional. Generaciones de IA por usuario en 24 h (resúmenes, informes semanales y programas, en conjunto). |
 
 Estas ya tienen un valor correcto por defecto y no hace falta tocarlas:
 - `COOKIE_SECURE=true`.
@@ -45,6 +49,10 @@ Estas ya tienen un valor correcto por defecto y no hace falta tocarlas:
 Si pones **Cloudflare con proxy** (nube naranja) delante de Coolify, hay dos saltos de proxy y el límite contará por la IP de Cloudflare. En ese caso usa el DNS de Cloudflare en modo *DNS only*, o avísame y lo ajusto.
 
 **Opcional:** activa *Include Source Commit in Build*. Así los errores que la app reporta desde el teléfono incluyen la versión.
+
+### Privacidad del análisis con IA
+
+Si pones `GROQ_API_KEY`, cada usuario puede pedir resúmenes de sesión, informes semanales y programas generados con IA. Al pedirlos, el servidor envía a **Groq** (un tercero, fuera de tu servidor) el perfil del atleta (edad, estatura, experiencia, objetivos, notas de lesiones, unidad) y los datos de entrenamiento de la sesión o semana; **nunca** el correo ni el id de usuario. Solo ocurre bajo demanda y después de que el usuario acepte el consentimiento en la app (puede retirarlo cuando quiera; sin consentimiento el servidor responde `403 ai_consent_required`). Los logs del servidor registran modelo, latencia y tokens, pero no el contenido de los mensajes. Los análisis guardados se incluyen en la exportación de la cuenta y se borran con ella. Si no quieres que ningún dato salga del servidor, deja `GROQ_API_KEY` vacío.
 
 ## 4. Health check
 

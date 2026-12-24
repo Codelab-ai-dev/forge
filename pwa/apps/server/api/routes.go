@@ -48,6 +48,8 @@ func (s *Server) routes() {
 
 	// AI analysis (ai.go, ai_program.go)
 	h("GET /api/ai/config", s.aiConfigRoute)
+	h("GET /api/science/{weekStart}", s.science)
+	h("POST /api/science/{weekStart}", s.science)
 	h("POST /api/ai/consent", s.aiConsentRoute)
 	h("GET /api/ai/sessions/{sessionId}/summary", s.getSessionSummary)
 	h("POST /api/ai/sessions/{sessionId}/summary", s.postSessionSummary)

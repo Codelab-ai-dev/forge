@@ -1,3 +1,4 @@
+import {ScienceLink} from '../Science.tsx';
 import type { ProgramDto } from '@forge/domain';
 import { Sparkles } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
@@ -43,7 +44,7 @@ export function AiProgramForm({
 
   return (
     <div className="stack-lg">
-      <div className="field">
+      <ScienceLink /><div className="field">
         <label htmlFor="ai-program-notes">{t('aiProgramNotes')}</label>
         <textarea
           id="ai-program-notes"

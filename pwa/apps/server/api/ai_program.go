@@ -378,9 +378,9 @@ Structure:
 - cardioTargetMinutes: weekly cardio that fits the goals and baseline, 0 for none.
 
 Weekly plan:
-- Exactly constraints.strengthSessionsPerWeek templates with sessionType strength, weekday 1 = Monday to 7 = Sunday. 1 to 3 days: full body every day. 4 days: upper/lower twice. 5 or more: upper/lower plus full body or push/pull/legs, still hitting each muscle twice.
-- Every major muscle group (quads, hamstrings, glutes, chest, back, shoulders) on at least 2 days and within constraints.weeklySetsPerMuscle. Count a set as 1 for the library's muscles and 0.5 for secondaryMuscles. Back gets at least as many sets as chest. Include a squat, a hip hinge, a horizontal push, a vertical or incline push, a horizontal pull and a vertical pull every week.
-- Each strength session: 5 to 7 exercises, compounds first, then accessories. On upper/lower splits keep arm work on upper days and calves and adductors on lower days. No filler: every exercise must serve the goals or the weekly volume. No exercise twice in a session; vary the exercises between the two days of a muscle.
+- Exactly constraints.strengthSessionsPerWeek templates with sessionType strength, weekday 1 = Monday to 7 = Sunday. Default splits (adapt for priorities and time): 1 to 3 days full body, 4 days upper/lower, 5 or more combine splits. Respect competitionWeekday (ISO, 0 means none), avoid strength on that day and heavy leg work the day before. Respect priorities.equipment and preferences. When separatePowerAndEndurance is true, schedule them separately where feasible.
+- Every major muscle group (quads, hamstrings, glutes, chest, back, shoulders) on at least 2 days when available (once for one gym day) and within constraints.weeklySetsPerMuscle. Count a set as 1 for the library's muscles and 0.5 for secondaryMuscles. Back gets at least as many sets as chest. Include a squat, a hip hinge, a horizontal push, a vertical or incline push, a horizontal pull and a vertical pull every week.
+- Each strength session: usually 5 to 7 exercises, fewer for short sessions, compounds first, then accessories. On upper/lower splits keep arm work on upper days and calves and adductors on lower days. No filler: every exercise must serve the goals or the weekly volume. No exercise twice in a session; vary the exercises between the two days of a muscle.
 - With constraints.maxSessionMinutes, every session must fit: minutes = sum of sets x (40 s of work, double per side, + rest) / 60, plus cardio. Use fewer exercises, shorter rests and full-body sessions.
 - Leave at least one day between leg-heavy sessions (Sunday and Monday are consecutive). Trap bar deadlift, squats and leg press are leg work wherever they appear.
 - matchWeekdays: weekdays of matches, games or competitions mentioned in request.notes, else empty. No leg-heavy session on a match day or the day before.
@@ -444,11 +444,25 @@ func (s *Server) postAIProgram(r *request) (any, error) {
 	if notes != nil {
 		brief.Notes = *notes
 	}
+	prefs, _ := profile["priorities"].(*preferences)
+	if prefs != nil {
+		brief.Notes = fmt.Sprintf("%d min. %s", prefs.Minutes, brief.Notes)
+		brief.Goals = nil
+		if prefs.Size >= max(prefs.Strength, prefs.Power, prefs.Endurance) {
+			brief.Goals = []string{"hypertrophy"}
+		}
+	}
 	constraints := map[string]any{"strengthSessionsPerWeek": a.GymDaysPerWeek,
 		"weeklySetsPerMuscle":   fmt.Sprintf("%.0f to 18", brief.minWeeklySets()),
 		"maxPlyometricContacts": brief.maxContacts()}
 	if m := brief.maxMinutes(); m > 0 {
 		constraints["maxSessionMinutes"] = m
+	}
+	if prefs != nil {
+		constraints["competitionWeekday"] = prefs.Match
+		constraints["maxSessionMinutes"] = prefs.Minutes
+		constraints["prioritizeHeavyLifts"] = prefs.Strength > prefs.Size
+		constraints["separatePowerAndEndurance"] = prefs.Power > 0 && prefs.Endurance > 0
 	}
 	input := map[string]any{
 		"athlete":     profile,
@@ -480,6 +494,27 @@ func (s *Server) postAIProgram(r *request) (any, error) {
 				return nil, err
 			}
 			finishProgram(doc, lib)
+			if prefs != nil {
+				for _, t := range doc.Templates {
+					for _, w := range doc.Weeks {
+						if sessionMinutes(t, w) > prefs.Minutes {
+							return nil, fmt.Errorf("week %d exceeds the %d minute budget", w.WeekNumber, prefs.Minutes)
+						}
+						if prefs.Match > 0 && t.Weekday == dayBefore(prefs.Match) && legSets(t, lib.byID(), w) >= heavyLegSets {
+							return nil, fmt.Errorf("move hard leg work away from competition on day %d", prefs.Match)
+						}
+					}
+					if t.EstimatedMinutes != nil && *t.EstimatedMinutes > prefs.Minutes {
+						return nil, fmt.Errorf("shorten sessions to %d minutes", prefs.Minutes)
+					}
+					if prefs.Match == t.Weekday && t.SessionType == "strength" {
+						return nil, fmt.Errorf("avoid competition day %d", prefs.Match)
+					}
+				}
+				if prefs.Match > 0 {
+					p.MatchWeekdays = []int{prefs.Match}
+				}
+			}
 			issues := programIssues(doc, lib, brief, p.MatchWeekdays)
 			if best == nil || len(issues) < len(bestIssues) {
 				best, bestIssues = doc, issues
@@ -505,6 +540,9 @@ func (s *Server) postAIProgram(r *request) (any, error) {
 		}
 		id, err := insertProgram(ctx, tx, programScope{AthleteID: &a.ID, Status: "draft"}, doc)
 		if err != nil {
+			return programDto{}, err
+		}
+		if err := remember(ctx, tx, a.ID, "plan", id, map[string]any{"version": 1, "papers": profile["reviewedEvidence"], "constraints": constraints, "warnings": len(bestIssues), "priorities": prefs}); err != nil {
 			return programDto{}, err
 		}
 		if err := recordGeneration(ctx, tx, u.ID, "program"); err != nil {

@@ -1,3 +1,4 @@
+import { Rationale } from "./Science.tsx";
 import {
   addDays,
   formatClock,
@@ -66,7 +67,7 @@ export function SessionPlanScreen() {
         }
       />
       <main className={`page${showBar ? ' with-bar' : ''}`}>
-        <AsyncView query={plan}>
+        {scheduled && <Rationale session={plan.data} id={scheduled.programId}/>}<AsyncView query={plan}>
           {(p) =>
             p == null ? (
               <EmptyState icon={Link2Off} title={t('sessionPlanMissing')} body={t('sessionPlanMissingHint')} />

@@ -1,3 +1,4 @@
+import { ScienceLink } from "./Science.tsx";
 import type { AthleteDto, MeResponse } from '@forge/domain';
 import { useQueryClient } from '@tanstack/react-query';
 import { BellRing, BookOpen, ChevronRight, ChartGantt, Pencil, Plug, RefreshCw, RotateCcw, Smartphone, Volume2 } from 'lucide-react';
@@ -85,7 +86,7 @@ export function ProfileScreen() {
         </nav>
         <CoachSection />
         <DeviceSettings />
-        <AiConsentSetting />
+        <ScienceLink /><AiConsentSetting />
         <AccountSection />
         <p className="muted body-sm">{t('disclaimer')}</p>
       </main>

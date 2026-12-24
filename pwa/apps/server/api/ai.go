@@ -297,6 +297,7 @@ func languageName(locale string) string {
 
 // systemPrompt frames the model; task says what to produce.
 func systemPrompt(locale, task string) string {
+	task += " Use reviewedEvidence only where population and goal match, prioritize structured priorities over defaults. Do not invent sources or output citations or links. Distinguish practical choices from findings."
 	if locale == "en" {
 		return "You are an assistant to an evidence-based strength and conditioning coach. The user message is a JSON " +
 			"document with the data of one athlete. " + task + "\n\nRules:\n" +
@@ -353,7 +354,11 @@ func unitPtr(w *float64, from, to string) *float64 {
 
 // aiProfile is the athlete as the model sees them: no id, no email, no name.
 func aiProfile(ctx context.Context, db DB, a *athleteDto) (map[string]any, error) {
-	p := map[string]any{
+	prefs, papers, err := scienceContext(ctx, db, a, false)
+	if err != nil {
+		return nil, err
+	}
+	p := map[string]any{"priorities": prefs, "reviewedEvidence": papers,
 		"experienceLevel": a.ExperienceLevel, "experienceNotes": a.ExperienceNotes, "gymDaysPerWeek": a.GymDaysPerWeek,
 		"cardioBaseline": a.CardioBaseline, "currentSport": a.CurrentSport, "injuryNotes": a.InjuryNotes,
 		"goals": a.Goals, "unit": a.PreferredUnit, "heightCm": a.HeightCm,
@@ -362,7 +367,7 @@ func aiProfile(ctx context.Context, db DB, a *athleteDto) (map[string]any, error
 		p["age"] = time.Now().UTC().Year() - *a.BirthYear
 	}
 	var kg *float64
-	err := db.QueryRow(ctx, `select weight_kg from athlete_measurements where athlete_id = $1 and weight_kg is not null
+	err = db.QueryRow(ctx, `select weight_kg from athlete_measurements where athlete_id = $1 and weight_kg is not null
 		order by measured_on desc, created_at desc limit 1`, a.ID).Scan(&kg)
 	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 		return nil, err

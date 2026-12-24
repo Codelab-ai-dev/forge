@@ -1,3 +1,4 @@
+import { Rationale } from "../Science.tsx";
 import {
   isActiveInWeek,
   resolvePrescription,
@@ -54,7 +55,7 @@ export function ProgramPreviewScreen() {
   return (
     <>
       <AppBar title={t('previewTitle')} back={window.history.length > 1 ? true : '/profile/programs'} />
-      <main className="page no-nav with-bar pp-page">{body}</main>
+      <main className="page no-nav with-bar pp-page"><Rationale id={id}/>{body}</main>
     </>
   );
 }

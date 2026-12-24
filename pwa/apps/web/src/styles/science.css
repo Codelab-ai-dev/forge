@@ -1,0 +1,43 @@
+.science :is(label, article, form),
+details.science[open],
+.science .card {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.science :is(input, textarea, select) {
+  background: #101817;
+  color: inherit;
+  border: 1px solid #34453f;
+  border-radius: 10px;
+  min-height: 48px;
+  padding: 10px;
+  font: inherit;
+  width: 100%;
+  accent-color: #a3e635;
+}
+.science textarea {
+  min-height: 90px;
+}
+.science article,
+.science details {
+  border-top: 1px solid #34453f;
+  padding-block: 14px;
+}
+.science a {
+  color: #a3e635;
+}
+.science summary,
+details.science summary {
+  cursor: pointer;
+  padding-block: 12px;
+}
+.science [role='status']:not(:empty) {
+  position: sticky;
+  bottom: 95px;
+  background: #243330;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+}

@@ -263,7 +263,8 @@ textarea {
   padding: 0;
   max-width: var(--content-max);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
 }
 .bottom-nav a {
   min-height: var(--nav-h);
@@ -277,10 +278,13 @@ textarea {
   font-size: 0.75rem;
   font-weight: 500;
 }
+@media (max-width: 420px) {
+  .bottom-nav a { font-size: clamp(0.625rem, 2.85vw, 0.75rem); }
+}
 .bottom-nav a .nav-icon {
   display: grid;
   place-items: center;
-  width: 56px;
+  width: min(56px, 100%);
   height: 30px;
   border-radius: 15px;
   transition: background var(--dur);
@@ -658,6 +662,19 @@ button.card:hover {
 }
 
 /* ── Banners and toasts ─────────────────────────────────────────────────── */
+.status-layer {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+/* Reserve the notch only once, even when offline and update notices coexist. */
+.status-layer > .banner:first-child {
+  padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-2));
+}
+.status-layer > .banner {
+  padding-left: calc(env(safe-area-inset-left, 0px) + var(--space-4));
+  padding-right: calc(env(safe-area-inset-right, 0px) + var(--space-4));
+}
 .banner {
   display: flex;
   align-items: center;

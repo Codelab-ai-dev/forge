@@ -1,8 +1,9 @@
+import { ScienceScreen } from "../screens/Science.tsx";
 import { ApiError, NetworkError } from '../api/http.ts';
 import { createSyncStoragePersister } from '@tanstack/query-sync-storage-persister';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { useQueryClient } from '@tanstack/react-query';
-import { ChartLine, CloudOff, Dumbbell, House, Moon, RefreshCw, User } from 'lucide-react';
+import { ChartLine, CloudOff, Dumbbell, House, Microscope, Moon, RefreshCw, User } from 'lucide-react';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { createBrowserRouter, Navigate, NavLink, Outlet, RouterProvider, ScrollRestoration } from 'react-router';
 import { useRegisterSW } from 'virtual:pwa-register/react';
@@ -111,15 +112,16 @@ function BottomNav() {
     { to: '/home', icon: House, label: t('navHome') },
     { to: '/train', icon: Dumbbell, label: t('navTrain') },
     { to: '/progress', icon: ChartLine, label: t('navProgress') },
-    { to: '/recovery', icon: Moon, label: t('navRecovery') },
+    { to: '/recovery', icon: Moon, label: t('navRest'), full: t('navRecovery') },
+    { to: '/science', icon: Microscope, label: t('navScience'), full: t('scienceTitle') },
     { to: '/profile', icon: User, label: t('navProfile') },
   ];
   return (
     <nav className="bottom-nav" aria-label="FORGE">
       <ul>
-        {tabs.map(({ to, icon: Icon, label }) => (
+        {tabs.map(({ to, icon: Icon, label, full }) => (
           <li key={to}>
-            <NavLink to={to}>
+            <NavLink to={to} aria-label={full}>
               <span className="nav-icon">
                 <Icon size={22} aria-hidden />
               </span>
@@ -179,7 +181,7 @@ function StatusLayer() {
 
   const pending = q.items.length;
   return (
-    <div style={{ position: 'sticky', top: 0, zIndex: 30 }}>
+    <div className="status-layer">
       {!online || pending > 0 ? (
         <div className={`banner${online ? '' : ' warn'}`} role="status">
           {online ? <RefreshCw size={16} aria-hidden /> : <CloudOff size={16} aria-hidden />}
@@ -259,6 +261,7 @@ const router = createBrowserRouter([
             element: <Shell />,
             children: [
               { path: '/home', element: <DashboardScreen /> },
+              { path: '/science', element: <ScienceScreen /> },
               { path: '/profile/install', element: <InstallScreen /> },
               { path: '/train', element: <TrainScreen /> },
               { path: '/train/session/:id', element: <SessionPlanScreen /> },

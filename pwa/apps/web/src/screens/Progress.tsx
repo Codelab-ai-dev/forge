@@ -1,3 +1,4 @@
+import { ScienceLink } from "./Science.tsx";
 // Progress, history and body weight: only what was recorded, never invented numbers.
 import { ChartLine, Dumbbell, History, Scale, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -49,7 +50,7 @@ export function ProgressScreen() {
     <>
       <AppBar title={t('navProgress')} />
       <main className="page">
-        <div className="pg-tabs">
+        <ScienceLink /><div className="pg-tabs">
           <Segmented
             label={t('pgTabsLabel')}
             value={tab}

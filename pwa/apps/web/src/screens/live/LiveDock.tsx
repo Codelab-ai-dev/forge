@@ -1,3 +1,4 @@
+import { useScience } from "../Science.tsx";
 import {
   convertToLoadable,
   convertWeight,
@@ -218,7 +219,8 @@ function LogForm({ exercise: e, hand, keyboard, onLog }: { exercise: LiveExercis
         : (next?.distanceMeters ?? last?.distanceMeters ?? 20);
   const shownWeight = weight ?? suggestedWeight;
   const shownMeasure = measure ?? suggestedMeasure;
-  const suggestion = useMemo(
+  const pauseIncreases = useScience().data?.decision === "hold";
+  const baseSuggestion = useMemo(
     () =>
       weighted && done.length === 0
         ? suggestLoad({
@@ -235,6 +237,7 @@ function LogForm({ exercise: e, hand, keyboard, onLog }: { exercise: LiveExercis
     [weighted, done.length, e.row, e.isDeloadWeek, e.previous, unit],
   );
 
+  const suggestion = pauseIncreases && baseSuggestion?.kind==="increase" ? null : baseSuggestion;
   const switchUnit = (to: WeightUnit) => {
     if (to === unit) return;
     setUnitChoice(to);

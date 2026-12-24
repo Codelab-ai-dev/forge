@@ -181,6 +181,11 @@ func run(log *slog.Logger) error {
 		return errors.New("AI_DAILY_LIMIT must be a positive integer")
 	}
 
+	if os.Getenv("SCIENCE_SYNC") == "true" {
+		// PUBMED_BASE_URL is test-only: lets the contract tests use a fake E-utilities server.
+		go api.RunScience(ctx, pool, api.PubMed{Base: os.Getenv("PUBMED_BASE_URL")}, log)
+		log.Info("science sync enabled")
+	}
 	handler := api.New(pool, api.Config{
 		SecureCookies:     secure,
 		AllowRegistration: env("ALLOW_REGISTRATION", "true") == "true",

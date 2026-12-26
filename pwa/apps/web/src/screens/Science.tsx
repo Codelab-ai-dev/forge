@@ -6,6 +6,7 @@ import { api, get } from '../api/http.ts';
 import { useAiConfig } from '../api/aiQueries.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { AppBar, SectionCard } from '../ui/components.tsx';
+import { useToast } from '../ui/toast.tsx';
 import { useReadOnly } from './coach/CoachContext.tsx';
 import '../styles/science.css';
 
@@ -182,7 +183,8 @@ function Pilot({ data: d }: { data: Science }) {
   const l = useCopy(),
     { locale } = useI18n(),
     config = useAiConfig().data,
-    qc = useQueryClient();
+    qc = useQueryClient(),
+    toast = useToast();
   const [p, set] = useState<Profile>(
     d.profile ?? {
       strength: 40,
@@ -200,6 +202,13 @@ function Pilot({ data: d }: { data: Science }) {
     [feedback, comment] = useState(''),
     [chat, append] = useState<string[]>([]);
   const sum = goals.reduce((a, g) => a + p[g], 0);
+  const missing = [
+    sum !== 100 ? l(`reparte exactamente 100 puntos (ahora ${sum})`, `split exactly 100 points (now ${sum})`) : '',
+    p.minutes < 15 || p.minutes > 180 || !Number.isInteger(p.minutes)
+      ? l('minutos por sesión entre 15 y 180', 'minutes per session between 15 and 180')
+      : '',
+    !p.equipment.trim() ? l('indica el material disponible', 'list your available equipment') : '',
+  ].filter(Boolean);
   const save = useMutation({
     mutationFn: (body: Record<string, unknown>) =>
       api<{ summary: string; recommendations: string[]; sources: Paper[]; concerns: string[] }>(
@@ -218,6 +227,15 @@ function Pilot({ data: d }: { data: Science }) {
       } else {
         if (b.action === 'feedback') comment('');
         qc.invalidateQueries({ queryKey: ['science'] });
+        toast(
+          b.action === 'profile'
+            ? l('Prioridades guardadas', 'Priorities saved')
+            : b.action === 'feedback'
+              ? l('Comentario registrado', 'Feedback logged')
+              : b.action === 'review'
+                ? l('Revisión guardada', 'Review saved')
+                : l('Decisión guardada', 'Decision saved'),
+        );
       }
     },
   });
@@ -313,7 +331,11 @@ function Pilot({ data: d }: { data: Science }) {
         </label>
         <label>
           {l('Material disponible', 'Available equipment')}
-          <input maxLength={180} value={p.equipment} onChange={(e) => set({ ...p, equipment: e.target.value })} />
+          <input
+            required
+            maxLength={180}
+            placeholder={l('Ej.: mancuernas, barra, máquinas', 'E.g. dumbbells, barbell, machines')}
+            value={p.equipment} onChange={(e) => set({ ...p, equipment: e.target.value })} />
         </label>
         <label>
           {l('Preferencias y ejercicios a evitar', 'Preferences and exercises to avoid')}
@@ -329,11 +351,13 @@ function Pilot({ data: d }: { data: Science }) {
             'With consent, these details go to Groq when using AI. Avoid identifying information.',
           )}
         </p>
-        {btn(
-          l('Guardar prioridades', 'Save priorities'),
-          { action: 'profile', ...p },
-          sum !== 100 || !p.equipment.trim() || p.minutes < 15 || p.minutes > 180 || !Number.isInteger(p.minutes),
-        )}
+        {btn(l('Guardar prioridades', 'Save priorities'), { action: 'profile', ...p }, missing.length > 0)}
+        {missing.length > 0 ? (
+          <p className="muted body-sm" id="science-missing">
+            {l('Para guardar: ', 'To save: ')}
+            {missing.join(' · ')}
+          </p>
+        ) : null}
       </SectionCard>
       <SectionCard title={l('Pregunta sobre tu semana', 'Ask about your week')}>
         {config?.enabled && config.consented ? (
@@ -438,15 +462,11 @@ function Pilot({ data: d }: { data: Science }) {
           ))}
         </SectionCard>
       )}
-      <div role="status">
-        {save.isPending
-          ? '…'
-          : save.isError
-            ? l('Falló la solicitud. Revisa la conexión y la cuota.', 'Request failed. Check connectivity and quota.')
-            : save.isSuccess
-              ? l('Listo', 'Done')
-              : ''}
-      </div>
+      <p className="science-error" role="alert">
+        {save.isError && !save.isPending
+          ? l('Falló la solicitud. Revisa la conexión y la cuota.', 'Request failed. Check connectivity and quota.')
+          : ''}
+      </p>
     </>
   );
 }

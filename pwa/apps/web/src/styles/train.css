@@ -1,0 +1,209 @@
+/* Train (screens/Train.tsx): the week as a log sheet. Shared look in log.css. */
+.tr-week {
+  padding: var(--space-3) 0 var(--space-4);
+}
+.tr-week-head {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+.tr-week-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+}
+.tr-week-n {
+  font-size: 4rem;
+  letter-spacing: -1.5px;
+}
+.tr-week-of {
+  color: var(--text-2);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.tr-phase {
+  margin-top: var(--space-1);
+  color: var(--accent);
+}
+.tr-week-nav {
+  display: flex;
+  gap: var(--space-2);
+}
+.tr-week-nav .tr-nav {
+  width: var(--touch);
+  height: var(--touch);
+  border: var(--rule);
+}
+.tr-week-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+.tr-week-meta strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+/* The program as a row of week ticks; the selected week is tall. */
+.tr-ruler {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.tr-ruler-phase {
+  display: flex;
+  gap: 2px;
+  flex-basis: 0;
+  min-width: 0;
+}
+.tr-ruler button {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 2px;
+}
+.tr-ruler button span {
+  display: block;
+  width: 100%;
+  height: 10px;
+  border-radius: 1px;
+  background: var(--outline);
+  transition: height var(--dur), background var(--dur);
+}
+.tr-ruler button.past span {
+  background: color-mix(in srgb, var(--accent) 55%, var(--outline));
+}
+.tr-ruler button.now span {
+  background: var(--accent);
+}
+.tr-ruler button:hover span {
+  height: 18px;
+}
+.tr-ruler button.is-sel span {
+  height: 28px;
+  background: var(--text);
+}
+.tr-ruler button.is-sel.now span,
+.tr-ruler button.is-sel.past span {
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--text);
+}
+
+/* Sessions as log rows. */
+.tr-sheet {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule);
+}
+.tr-sheet li {
+  border-bottom: var(--rule);
+}
+.tr-row {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 76px;
+  padding: var(--space-3) 0;
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+}
+.tr-row:hover .tr-name {
+  color: var(--accent);
+}
+.is-today .tr-row::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-4));
+  top: var(--space-2);
+  bottom: var(--space-2);
+  width: 4px;
+  border-radius: 0 2px 2px 0;
+  background: var(--accent);
+}
+.tr-date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 1;
+}
+.tr-date-day {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--text-2);
+}
+.is-today .tr-date-day {
+  color: var(--accent);
+}
+.tr-date-n {
+  font-size: 2.1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.tr-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.tr-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  transition: color var(--dur);
+}
+.tr-type {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+.tr-status {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tr-status.tone-muted {
+  font-weight: 600;
+}
+.tr-chev {
+  color: var(--text-2);
+}
+.tr-empty {
+  padding: var(--space-5) 0;
+  border-top: var(--rule);
+}
+@media (max-width: 374px) {
+  .tr-row {
+    grid-template-columns: 3rem 1fr auto;
+  }
+  .tr-chev {
+    display: none;
+  }
+}

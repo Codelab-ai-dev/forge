@@ -41,3 +41,18 @@ details.science summary {
   border-radius: 10px;
   text-align: center;
 }
+
+/* ── Training-log look ─────────────────────────────────────────────────── */
+.log .science h3 {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.log .science :is(input, textarea, select) {
+  border-radius: var(--edge);
+}
+.log .science [role='status']:not(:empty) {
+  border-radius: var(--edge);
+}

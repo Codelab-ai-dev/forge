@@ -47,7 +47,7 @@ export function ProgressScreen() {
   const tab: Tab = TABS.find((x) => x === raw) ?? 'overview';
   const labels: Record<Tab, MessageKey> = { overview: 'pgTabOverview', exercises: 'pgTabExercises', history: 'pgTabHistory', weight: 'pgTabWeight' };
   return (
-    <>
+    <div className="log">
       <AppBar title={t('navProgress')} />
       <main className="page">
         <ScienceLink /><div className="pg-tabs">
@@ -60,7 +60,7 @@ export function ProgressScreen() {
         </div>
         {tab === 'overview' ? <OverviewTab /> : tab === 'exercises' ? <ExercisesTab /> : tab === 'history' ? <HistoryTab /> : <WeightTab />}
       </main>
-    </>
+    </div>
   );
 }
 
@@ -176,12 +176,12 @@ export function ExerciseProgressScreen() {
   const { id = '' } = useParams();
   const query = useExerciseProgress(id);
   return (
-    <>
+    <div className="log">
       <AppBar title={query.data?.summary.name ?? t('pgExercise')} back={path('/progress?tab=exercises')} />
       <main className="page">
         <AsyncView query={query}>{(data) => <ExerciseDetail data={data} />}</AsyncView>
       </main>
-    </>
+    </div>
   );
 }
 
@@ -383,7 +383,7 @@ export function SessionHistoryScreen() {
   const live = useLive(sessionId);
   const s = live.data?.session;
   return (
-    <>
+    <div className="log">
       <AppBar title={s?.nameSnapshot ?? t('pgSession')} back={path('/progress?tab=history')} />
       <main className="page">
         <AsyncView query={live}>
@@ -413,7 +413,7 @@ export function SessionHistoryScreen() {
           }}
         </AsyncView>
       </main>
-    </>
+    </div>
   );
 }
 

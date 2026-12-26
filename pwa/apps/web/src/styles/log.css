@@ -1,0 +1,264 @@
+/*
+ * The "training log" look shared by Home, Train and Progress: condensed
+ * display type for titles and figures, hairline rules instead of card
+ * backgrounds, square-ish corners, status as words, accent for action and
+ * progress only. Put `log` on a screen's wrapper; shared components
+ * (SectionCard, MetricTile, Segmented, StatusPill, lists, AppBar) adapt
+ * inside it without changing their markup or behaviour.
+ */
+.log {
+  --font-display: 'Barlow Condensed', var(--font);
+  --rule: 1px solid var(--outline);
+  --edge: 4px;
+}
+
+/* ── Display type helpers ──────────────────────────────────────────────── */
+.log-kicker {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.log-figure {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.log-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+
+/* ── App bar as a masthead ─────────────────────────────────────────────── */
+.log .appbar {
+  border-bottom: var(--rule);
+}
+.log .appbar-inner {
+  min-height: 64px;
+}
+.log .appbar-title h1,
+.log .appbar-title h2 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.log .appbar-embedded .appbar-title h2 {
+  font-size: 1.4rem;
+}
+
+/* ── Sections: rules, not cards ────────────────────────────────────────── */
+.log .card,
+.log .list-card {
+  background: transparent;
+  border: 0;
+  border-top: var(--rule);
+  border-radius: 0;
+  padding: var(--space-4) 0 var(--space-4);
+}
+.log .card.highlight {
+  border-top: 3px solid var(--accent);
+}
+.log a.card:hover,
+.log button.card:hover {
+  background: transparent;
+}
+.log .card-head .overline,
+.log .overline {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--text-2);
+}
+.log .list-card {
+  padding: 0;
+  border-bottom: var(--rule);
+}
+
+/* ── Figures ───────────────────────────────────────────────────────────── */
+/* Figures flow on one line each and wrap as a group, so "10.492 kg" never breaks. */
+.log .metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+}
+.log .metrics > * {
+  flex: 1 1 auto;
+}
+.log .metric-value {
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.3px;
+}
+.log .metric-caption {
+  margin-top: var(--space-1);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ── Status as words, not chips ────────────────────────────────────────── */
+.log .pill {
+  padding: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ── Tabs: underlined, like section dividers of a notebook ─────────────── */
+.log .segmented {
+  display: flex;
+  width: 100%;
+  border: 0;
+  border-bottom: var(--rule);
+  border-radius: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.log .segmented button {
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: var(--touch);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.log .segmented button:first-child {
+  padding-left: 0;
+}
+.log .segmented button + button {
+  border-left: 0;
+}
+.log .segmented button[aria-checked='true'] {
+  background: none;
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+.log .segmented button:hover:not([aria-checked='true']) {
+  color: var(--text);
+}
+
+/* ── Buttons inside log screens: square-ish, condensed ─────────────────── */
+.log .btn {
+  border-radius: var(--edge);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.log .icon-btn {
+  border-radius: var(--edge);
+}
+
+/* ── Empty states ──────────────────────────────────────────────────────── */
+.log .empty h2 {
+  font-family: var(--font-display);
+  font-size: 1.6rem !important;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* ── Charts: solid bars, condensed ticks ───────────────────────────────── */
+.log .chart-bar {
+  opacity: 0.35;
+}
+.log .chart-bar.sel {
+  opacity: 1;
+}
+.log .chart-tick {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+}
+.log .chart-readout {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.log a:focus-visible,
+.log button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Account notice (VerifyBanner) as a log entry: a rule with an accent mark, not a card. */
+.log .verify-banner {
+  background: transparent;
+  border: 0;
+  border-top: var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+  padding: var(--space-4) 0 var(--space-4) var(--space-3);
+}
+.log .verify-banner-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* Lists inside sections start at the rule, not indented. */
+.log .card > ol,
+.log .card > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The app bar already draws a rule: the first section under it needs none. */
+.log main.page > ol.stack:first-child > li:first-child > .card,
+.log main.page > :is(.card, .list-card):first-child,
+.log main.page > form:first-child > .card:first-child {
+  border-top: 0;
+}
+
+/* Lists sit on the page grid, like every other row in the log. */
+.log .list-item {
+  padding-left: 0;
+  padding-right: 0;
+}
+.log .list-item:hover {
+  background: transparent;
+}
+.log .list-item:hover .grow > :first-child,
+.log .list-item:hover > .grow {
+  color: var(--accent);
+}
+
+/* Names and fields inside a section read as log entries too. */
+.log .card > .headline-sm {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.log :is(.input, textarea, select, input[type='text'], input[type='email'], input[type='password'], input[type='number']) {
+  border-radius: var(--edge);
+}

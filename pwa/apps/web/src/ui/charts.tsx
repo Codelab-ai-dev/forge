@@ -197,7 +197,7 @@ function Grid({ scale, unit, locale }: { scale: Scale; unit: string; locale: str
           </g>
         );
       })}
-      <text x={4} y={PAD.t - 2} className="chart-tick chart-unit">
+      <text x={PAD.l + 2} y={PAD.t - 3} className="chart-tick chart-unit">
         {unit}
       </text>
     </g>

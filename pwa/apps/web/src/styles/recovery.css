@@ -113,3 +113,36 @@
   padding: 0;
   list-style: none;
 }
+
+/* ── Training-log look ─────────────────────────────────────────────────── */
+.log .rc-scale legend {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.log .rc-opt {
+  border-radius: var(--edge);
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.log .rc-ends {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.log .rc-recent .date {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.log .rc-switch input {
+  border-radius: var(--edge);
+}

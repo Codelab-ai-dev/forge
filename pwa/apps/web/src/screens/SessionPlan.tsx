@@ -26,6 +26,7 @@ import { ScheduledPill } from '../ui/session.tsx';
 import { useToast } from '../ui/toast.tsx';
 import { ExerciseGuide } from './live/ExerciseGuide.tsx';
 import '../styles/live.css';
+import '../styles/session.css';
 
 const range = (a: number | null, b: number | null) => {
   if (a == null && b == null) return '';
@@ -54,7 +55,7 @@ export function SessionPlanScreen() {
   const editable = !readOnly && (scheduled?.status === 'scheduled' || scheduled?.status === 'skipped');
   const showBar = !readOnly && scheduled?.status !== 'skipped' && ((trainable && plan.data) || loggable);
   return (
-    <>
+    <div className="log">
       <AppBar
         title={t('sessionPlanTitle')}
         back={path('/train')}
@@ -85,7 +86,7 @@ export function SessionPlanScreen() {
         )
       ) : null}
       {scheduled && !readOnly ? <ScheduleMenu open={menu} onClose={() => setMenu(false)} scheduled={scheduled} /> : null}
-    </>
+    </div>
   );
 }
 
@@ -104,8 +105,8 @@ function PlanView({ plan, scheduledId, scheduled }: { plan: SessionPlan; schedul
   return (
     <>
       <div>
-        <h2 className="headline">{plan.name}</h2>
-        <p className="muted">{subtitle}</p>
+        <h2 className="headline sp-name">{plan.name}</h2>
+        <p className="muted sp-sub">{subtitle}</p>
         {scheduled ? (
           <div className="row-wrap" style={{ alignItems: 'center', marginTop: 'var(--space-2)' }}>
             <ScheduledPill status={scheduled.status} />
@@ -123,7 +124,7 @@ function PlanView({ plan, scheduledId, scheduled }: { plan: SessionPlan; schedul
         {week?.notes ? <p className="body-sm" style={{ marginTop: 'var(--space-2)' }}>{week.notes}</p> : null}
         {plan.notes ? <p className="body-sm" style={{ marginTop: 'var(--space-2)' }}>{plan.notes}</p> : null}
       </div>
-      <ol className="stack" style={{ listStyle: 'none', padding: 0, margin: 'var(--space-2) 0 0' }}>
+      <ol className="stack sp-list" style={{ listStyle: 'none', padding: 0, margin: 'var(--space-2) 0 0' }}>
         {plan.exercises.map((e) => (
           <li key={e.templateExerciseId}>
             <ExerciseTile exercise={e} />

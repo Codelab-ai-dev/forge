@@ -33,13 +33,12 @@ details.science summary {
   cursor: pointer;
   padding-block: 12px;
 }
-.science [role='status']:not(:empty) {
-  position: sticky;
-  bottom: 95px;
-  background: #243330;
-  padding: 10px;
-  border-radius: 10px;
-  text-align: center;
+.science-error {
+  margin: 0;
+  color: var(--error);
+}
+.science-error:empty {
+  display: none;
 }
 
 /* ── Training-log look ─────────────────────────────────────────────────── */
@@ -51,8 +50,5 @@ details.science summary {
   text-transform: uppercase;
 }
 .log .science :is(input, textarea, select) {
-  border-radius: var(--edge);
-}
-.log .science [role='status']:not(:empty) {
   border-radius: var(--edge);
 }

@@ -146,3 +146,60 @@
   flex-direction: column;
   gap: var(--space-3);
 }
+
+/* ── Log look (log.css) for progress lists ─────────────────────────────── */
+.log .pg-tabs {
+  margin: 0;
+}
+.log .pg-link,
+.log .pg-row {
+  padding-left: 0;
+  padding-right: 0;
+}
+.log .pg-link:hover {
+  background: none;
+}
+.log .pg-link .title-md,
+.log .pg-row .title-md {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+  transition: color var(--dur);
+}
+.log .pg-link:hover .title-md {
+  color: var(--accent);
+}
+.log .pg-end .title-md {
+  text-transform: none;
+}
+.log .pg-set {
+  align-items: baseline;
+}
+.log .pg-set-n {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.log .pg-set p:first-child {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.log .pg-stack {
+  gap: 0;
+}
+.log .pg-stack > .metrics {
+  padding: var(--space-4) 0;
+  border-top: var(--rule);
+}
+.log .pg-stack > .row-wrap {
+  padding: var(--space-3) 0;
+}
+.log .pg-tabs + .pg-stack > :first-child,
+.log .pg-tabs + .list-card,
+.log .pg-tabs + .pg-stack > .list-card:first-child {
+  border-top: 0;
+}

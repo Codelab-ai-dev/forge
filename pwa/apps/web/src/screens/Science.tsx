@@ -162,7 +162,7 @@ export function ScienceScreen() {
   const l = useCopy(),
     q = useScience();
   return (
-    <>
+    <div className="log">
       <AppBar title={l('Ciencia y objetivos', 'Science and goals')} />
       <main className="page science">
         {q.data ? (
@@ -175,7 +175,7 @@ export function ScienceScreen() {
           '…'
         )}
       </main>
-    </>
+    </div>
   );
 }
 function Pilot({ data: d }: { data: Science }) {

@@ -25,6 +25,7 @@ import { AppBar, AsyncView, ConfirmDialog, Dialog, EmptyState, Segmented, Status
 import { useToast } from '../ui/toast.tsx';
 import { SESSION_NOTE_MAX, SET_NOTE_MAX } from '../offline/liveReducer.ts';
 import '../styles/live.css';
+import '../styles/session.css';
 import { ExerciseGuide } from './live/ExerciseGuide.tsx';
 import { LiveDock, type SetValues } from './live/LiveDock.tsx';
 import { completedSets, currentExercise, dockExercise, dockMode, isDone, measureOf, nextAfter, nextPlanned, range, restOf, usesWeight } from './live/logic.ts';
@@ -125,7 +126,7 @@ export function LiveSessionScreen() {
   }, [shownId]);
 
   return (
-    <>
+    <div className="log live-log">
       <AppBar
         back
         title={
@@ -294,7 +295,7 @@ export function LiveSessionScreen() {
         onConfirm={discard}
         onCancel={() => setConfirm(null)}
       />
-    </>
+    </div>
   );
 }
 

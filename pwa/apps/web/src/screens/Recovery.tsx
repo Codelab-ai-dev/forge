@@ -54,7 +54,7 @@ export function RecoveryScreen() {
   const readOnly = useReadOnly();
   const [editing, setEditing] = useState(false);
   return (
-    <>
+    <div className="log">
       <AppBar title={t('navRecovery')} />
       <main className="page stack-lg">
         <AsyncView query={checkin}>
@@ -72,7 +72,7 @@ export function RecoveryScreen() {
         </AsyncView>
         <Recent date={date} />
       </main>
-    </>
+    </div>
   );
 }
 

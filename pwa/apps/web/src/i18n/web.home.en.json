@@ -1,0 +1,21 @@
+{
+  "homeCheckinAction": "Do it",
+  "homeCheckinLabel": "Check-in",
+  "homeCheckinPending": "Pending",
+  "homeChooseProgram": "Choose a program",
+  "homeContinueSession": "Continue session",
+  "homeFinishedBody": "You finished {name}. Choose your next program to keep training.",
+  "homeLogTitle": "Today's log",
+  "homeMoreExercises": "{count, plural, =1{+1 more exercise} other{+# more exercises}}",
+  "homeNoProgramBody": "With an active program you'll see here what to train each day.",
+  "homeNoProgramTitle": "No program yet",
+  "homeProgramStats": "{done}/{total} sessions · {weeks, plural, =0{final week} =1{1 week left} other{# weeks left}}",
+  "homeRestBody": "Today is for recovery, so you come back strong next session.",
+  "homeRestTitle": "Rest day",
+  "homeStartSession": "Start",
+  "homeTomorrow": "Tomorrow",
+  "homeViewSession": "View session",
+  "homeWeekRest": "no session",
+  "homeWeekShort": "Wk",
+  "homeWeightLabel": "Weight"
+}

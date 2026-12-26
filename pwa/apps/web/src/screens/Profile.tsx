@@ -28,7 +28,7 @@ export function ProfileScreen() {
   if (!me || !athlete) return <Spinner />;
   const age = athlete.birthYear == null ? null : new Date().getFullYear() - athlete.birthYear;
   return (
-    <>
+    <div className="log">
       <AppBar title={t('navProfile')} />
       <main className="page">
         <SectionCard
@@ -90,7 +90,7 @@ export function ProfileScreen() {
         <AccountSection />
         <p className="muted body-sm">{t('disclaimer')}</p>
       </main>
-    </>
+    </div>
   );
 }
 
@@ -320,7 +320,7 @@ function EditProfileForm({ athlete }: { athlete: AthleteDto }) {
     }
   };
   return (
-    <>
+    <div className="log">
     <form onSubmit={(e) => void save(e)} noValidate>
       <AppBar
         title={t('profileEdit')}
@@ -356,6 +356,6 @@ function EditProfileForm({ athlete }: { athlete: AthleteDto }) {
     >
       <p>{t('redoMismatchBody', { name: activeProgram?.name ?? '' })}</p>
     </Dialog>
-    </>
+    </div>
   );
 }

@@ -1,0 +1,189 @@
+/*
+ * The training-log look for the session screens (plan and live). Only
+ * typography, rules and corners change: touch targets, the dock's
+ * position and every interaction stay as live.css defines them.
+ */
+
+/* ── Session plan ──────────────────────────────────────────────────────── */
+.log .sp-name {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 0.92;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.log .sp-sub {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.log .sp-list {
+  gap: 0 !important;
+  counter-reset: sp;
+}
+.log .sp-list > li {
+  counter-increment: sp;
+}
+.log .sp-list > li > .card {
+  position: relative;
+  padding-left: 3.25rem;
+}
+.log .sp-list > li > .card::before {
+  content: counter(sp, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: var(--space-4);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.log .sp-list h3.title-md {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.log .sp-list .headline-sm.accent {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+/* ── Live session: exercise sheet ──────────────────────────────────────── */
+.log .appbar-title .body-sm {
+  font-family: var(--font);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.log .card.flush {
+  overflow: visible;
+}
+.log .card.flush.highlight {
+  border-top-width: 3px;
+}
+.log .exercise-toggle {
+  padding-left: 0;
+  padding-right: 0;
+}
+.log .exercise-toggle .title-md {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.log .exercise-body {
+  padding-left: 0;
+  padding-right: 0;
+  border-top: 1px dashed var(--outline);
+}
+.log .badge-num {
+  border-radius: var(--edge);
+  background: transparent;
+  border: var(--rule);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+.log .badge-num.done {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.log .set-row {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  border-bottom: 1px solid color-mix(in srgb, var(--outline) 50%, transparent);
+}
+.log .set-row:last-of-type {
+  border-bottom: 0;
+}
+.log .set-row.done {
+  font-weight: 800;
+}
+.log .set-row .num {
+  color: var(--text-2);
+}
+.log .set-row.next .num {
+  color: var(--accent);
+}
+.log .chip,
+.log .suggestion,
+.log .set-tag,
+.log .session-note {
+  border-radius: var(--edge);
+}
+
+/* ── Live dock ─────────────────────────────────────────────────────────── */
+.log .live-dock {
+  border-radius: 0;
+  border-top: 3px solid var(--accent);
+}
+.log .dock-name {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.log .dock-sub,
+.log .dock-banner {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.log .dock-step,
+.log .dock-value {
+  border-radius: var(--edge);
+  font-family: var(--font-display);
+}
+.log .dock-step {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.log .dock-value {
+  font-size: 2.6rem;
+  font-weight: 800;
+}
+.log .dock-rest-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.log .dock-clock,
+.log .clock {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.log .dock-clock {
+  font-size: 4.5rem;
+}
+
+/* The live bar shares its row with three actions: keep the name readable. */
+.log.live-log .appbar-title h1,
+.log.live-log .appbar-title h2 {
+  font-size: 1.35rem;
+  line-height: 1.05;
+  letter-spacing: 0;
+  white-space: normal;
+}
+.log.live-log .appbar-title h1 > span:first-child,
+.log.live-log .appbar-title h2 > span:first-child {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}

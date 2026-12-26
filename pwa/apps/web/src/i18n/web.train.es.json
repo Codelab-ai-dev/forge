@@ -1,0 +1,7 @@
+{
+  "trCurrentWeek": "semana actual",
+  "trWeek": "Semana",
+  "trWeekDone": "{done} de {total} hechas",
+  "trWeekEmpty": "No hay sesiones en esta semana.",
+  "trWeeksNav": "Semanas del programa"
+}

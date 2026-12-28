@@ -6,3 +6,6 @@ dist/
 coverage/
 
 apps/server/dist
+
+# Sessions saved by the dev CLI (pnpm forge)
+.forge-cli/

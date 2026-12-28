@@ -46,7 +46,7 @@ pnpm forge api GET /api/progress/weekly --json
 pnpm forge --help
 ```
 
-Sessions are saved per profile (`--profile` or `FORGE_PROFILE`) in `pwa/.forge-cli/`, which is gitignored, and are only sent back to the server they came from. `demo` refuses non-local servers. Add `--json` for machine-readable output; errors exit 1 (API) or 2 (usage).
+Run it with pnpm from `pwa/` or `pwa/apps/cli`. From anywhere else, run the file with Node instead (the repository root has no pnpm version pinned): `node pwa/apps/cli/src/main.ts …`, or add `alias forge="node /path/to/forge/pwa/apps/cli/src/main.ts"` to your shell. Sessions are saved per profile (`--profile` or `FORGE_PROFILE`) in `pwa/.forge-cli/`, which is gitignored, and are only sent back to the server they came from. `demo` refuses non-local servers. Add `--json` for machine-readable output; errors exit 1 (API) or 2 (usage).
 
 **Seeds.** The exercise library, mobility library and built-in programs are written in TypeScript (`packages/domain/src/seeds`). After changing them run `pnpm seeds:export`, which writes the JSON the Go server embeds (`apps/server/domain/data`). A contract test fails if they are out of sync.
 

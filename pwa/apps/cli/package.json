@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Development CLI: drives a FORGE server through its HTTP API, the same way the app does",
   "scripts": {
+    "forge": "node src/main.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

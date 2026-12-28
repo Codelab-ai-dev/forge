@@ -34,6 +34,20 @@ pnpm build
 
 The contract tests build the Go server, create a throwaway database on the dev Postgres, run the server against it and drop it afterwards. `pnpm dev` does not reload the Go server on changes: restart it.
 
+**Dev CLI.** `pnpm forge` drives a running server through the same HTTP API as the app (it never writes to the database), for you and for coding assistants:
+
+```bash
+pnpm forge demo                       # new local account with a program, signed in
+pnpm forge week                       # this week's workouts with their ids
+pnpm forge session start <scheduledId>
+pnpm forge session show <sessionId>
+pnpm forge session discard <sessionId>
+pnpm forge api GET /api/progress/weekly --json
+pnpm forge --help
+```
+
+Sessions are saved per profile (`--profile` or `FORGE_PROFILE`) in `pwa/.forge-cli/`, which is gitignored, and are only sent back to the server they came from. `demo` refuses non-local servers. Add `--json` for machine-readable output; errors exit 1 (API) or 2 (usage).
+
 **Seeds.** The exercise library, mobility library and built-in programs are written in TypeScript (`packages/domain/src/seeds`). After changing them run `pnpm seeds:export`, which writes the JSON the Go server embeds (`apps/server/domain/data`). A contract test fails if they are out of sync.
 
 **Schema changes.** Add `apps/server/store/migrations/NNNN_name.sql` (statements separated by `--> statement-breakpoint`) and an entry in `migrations/meta/_journal.json` with a larger `when`. Migrations run when the server starts and are recorded in `drizzle.__drizzle_migrations`, the table the earlier Node server used, so existing databases keep working.

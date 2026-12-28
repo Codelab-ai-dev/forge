@@ -10,7 +10,8 @@
     "typecheck": "pnpm -r typecheck",
     "db:up": "docker compose -f docker-compose.dev.yml up -d || docker-compose -f docker-compose.dev.yml up -d",
     "seeds:export": "node scripts/export-seeds.mjs",
-    "i18n:sync": "node scripts/sync-i18n.mjs"
+    "i18n:sync": "node scripts/sync-i18n.mjs",
+    "forge": "node apps/cli/src/main.ts"
   },
   "devDependencies": {}
 }
